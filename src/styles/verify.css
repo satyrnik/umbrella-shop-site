@@ -3,7 +3,7 @@
   padding: 130px 28px 138px;
   overflow: hidden;
   color: #fff;
-  background: #05070a url("/img/verify-lab-bg.jpg") center / cover no-repeat;
+  background: #05070a;
 }
 
 .verify::before {

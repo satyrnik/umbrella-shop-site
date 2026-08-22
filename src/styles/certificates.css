@@ -3,7 +3,7 @@
   padding: 128px 28px 136px;
   overflow: hidden;
   color: #fff;
-  background: #07090c url("/img/products/certificates-bg.jpg") center / cover no-repeat;
+  background: #07090c;
 }
 
 .certificates::before {

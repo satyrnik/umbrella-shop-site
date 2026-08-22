@@ -38,7 +38,7 @@ const translations = {
       text:
         "Closed pharmaceutical R&D, peptide and hormone protocols built to Umbrella Labs quality standards. Only verified compounds, strict batch control, and full documentation for every vial.",
       ctaPrimary: "View products",
-      ctaSecondary: "About company",
+      ctaSecondary: "Contacts",
       note:
         "For research use only. Not intended as a medicinal product. Available exclusively to qualified professionals.",
     },
@@ -216,7 +216,7 @@ const translations = {
       text:
         "Закрытые фармацевтические исследования и разработки, протоколы пептидов и гормонов, разработанные в соответствии со стандартами качества Umbrella Labs. Только проверенные соединения, строгий контроль партий и полная документация для каждого флакона.",
       ctaPrimary: "Смотреть продукты",
-      ctaSecondary: "О компании",
+      ctaSecondary: "Контакты",
       note:
         "Только для исследовательских целей. Не предназначено для использования в качестве лекарственного средства. Доступно исключительно квалифицированным специалистам.",
     },
@@ -392,7 +392,7 @@ const translations = {
       text:
         "Geschlossene pharmazeutische F&E, Peptid- und Hormonprotokolle nach Umbrella-Labs-Standards. Nur verifizierte Wirkstoffe, strenge Chargenkontrolle und vollständige Dokumentation für jedes Vial.",
       ctaPrimary: "Produkte ansehen",
-      ctaSecondary: "Über das Unternehmen",
+      ctaSecondary: "Kontakt",
       note:
         "Nur für Forschungszwecke. Nicht als Arzneimittel vorgesehen. Ausschließlich für qualifizierte Fachleute verfügbar.",
     },
@@ -570,7 +570,7 @@ const translations = {
       text:
         "I+D farmacéutica cerrada con protocolos de péptidos y hormonas basados en los estándares de Umbrella Labs. Solo compuestos verificados, control estricto de lotes y documentación completa para cada vial.",
       ctaPrimary: "Ver productos",
-      ctaSecondary: "Sobre la empresa",
+      ctaSecondary: "Contactos",
       note:
         "Solo para uso de investigación. No destinado a uso como medicamento. Disponible exclusivamente para profesionales cualificados.",
     },
@@ -753,7 +753,7 @@ const translations = {
       text:
         "R&D pharmaceutique fermée, protocoles de peptides et d’hormones construits selon les standards de qualité Umbrella Labs. Uniquement des composés vérifiés, un contrôle strict des lots et une documentation complète pour chaque flacon.",
       ctaPrimary: "Voir les produits",
-      ctaSecondary: "À propos de l’entreprise",
+      ctaSecondary: "Contacts",
       note:
         "Uniquement pour la recherche. Non destiné à un usage médical. Réservé aux professionnels qualifiés.",
     },
@@ -931,7 +931,7 @@ const translations = {
       text:
         "Ricerca e sviluppo farmaceutico chiuso, protocolli di peptidi e ormoni sviluppati secondo gli standard di qualità Umbrella Labs. Solo composti verificati, rigido controllo dei lotti e documentazione completa per ogni flaconcino.",
       ctaPrimary: "Vedi i prodotti",
-      ctaSecondary: "Sul brand",
+      ctaSecondary: "Contatti",
       note:
         "Solo per uso di ricerca. Non destinato a uso come farmaco. Disponibile esclusivamente a professionisti qualificati.",
     },

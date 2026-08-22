@@ -12,8 +12,7 @@
   inset: 0;
   background:
     linear-gradient(180deg, #080a0d 0%, rgba(8, 10, 13, 0.62) 12%, rgba(8, 10, 13, 0.78) 88%, #080a0d 100%),
-    linear-gradient(90deg, rgba(8, 10, 13, 0.9), rgba(8, 10, 13, 0.38) 48%, rgba(8, 10, 13, 0.86)),
-    url("/img/products/conveyor-bg.jpg") center 20% / cover no-repeat;
+    linear-gradient(90deg, rgba(8, 10, 13, 0.9), rgba(8, 10, 13, 0.38) 48%, rgba(8, 10, 13, 0.86));
   opacity: 0.9;
 }
 

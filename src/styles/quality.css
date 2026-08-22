@@ -3,7 +3,7 @@
   padding: 126px 28px 132px;
   overflow: hidden;
   color: #fff;
-  background: #07090c url("/img/products/quality-conveyor.jpg") center / cover no-repeat;
+  background: #07090c;
 }
 
 .quality::before {

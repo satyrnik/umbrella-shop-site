@@ -1,0 +1,58 @@
+/* Final mobile readability pass. The mono labels keep their technical character,
+   but no meaningful text should rely on desktop-sized micro typography. */
+@media (max-width: 700px) {
+  .logo-meta {
+    font-size: 9px;
+  }
+
+  .hero-pill,
+  .products-tag,
+  .quality-kicker,
+  .certificates-kicker,
+  .verify-kicker {
+    font-size: 11px;
+  }
+
+  .hero-note,
+  .hero-sector,
+  .section-index,
+  .products-head-index,
+  .products-photo-head,
+  .product-dossier-head,
+  .product-meta-grid small,
+  .quality-badge small,
+  .quality-console-head,
+  .quality-step b,
+  .quality-card-code,
+  .quality-list li,
+  .certificates-access,
+  .certificates-stack-label,
+  .cert-card-topline,
+  .cert-card-ribbon,
+  .cert-card-header small,
+  .cert-card-id,
+  .cert-card-body p,
+  .cert-card-link,
+  .cert-card-code,
+  .cert-badge,
+  .verify-scanner-head,
+  .verify-scanner-data,
+  .verify-label,
+  .verify-input-prefix,
+  .verify-hint,
+  .verify-result span,
+  .footer-statusbar,
+  .footer-facility-id,
+  .footer-bottom {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .product-meta-grid span {
+    font-size: 11px;
+  }
+
+  .cert-seal {
+    font-size: 9px;
+  }
+}
