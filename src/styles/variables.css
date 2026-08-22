@@ -1,11 +1,19 @@
 :root {
-  --accent: #b0181d;
-  --accent-dark: #8a1115;
-  --text: #2b2b2b;
-  --bg: #ffffff;
-  --bg-soft: #f7f7f8;
-  --border-soft: #e9e9ee;
-  --shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-  --blur: blur(14px);
-  --transition: all 0.25s ease;
+  --accent: #c60d1c;
+  --accent-bright: #e61e31;
+  --accent-dark: #76060f;
+  --ink: #f2f4f5;
+  --ink-soft: #e4e8ea;
+  --panel: rgba(252, 253, 253, 0.92);
+  --paper: #ffffff;
+  --text: #20262b;
+  --text-muted: #66717a;
+  --line: rgba(24, 31, 36, 0.16);
+  --line-red: rgba(210, 13, 27, 0.38);
+  --header-h: 76px;
+  --content-w: 1240px;
+  --font-ui: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-logo: "Orbitron", "Russo One", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
 }

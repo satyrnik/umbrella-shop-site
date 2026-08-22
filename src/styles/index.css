@@ -1,132 +1,147 @@
-/* ====== ШРИФТЫ ====== */
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Orbitron:wght@600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@600;700&family=Russo+One&display=swap");
+@import "./variables.css";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ====== ПЕРЕМЕННЫЕ (ПАЛИТРА + ШРИФТЫ) ====== */
-:root {
-  --accent: #b0181d;
-  --accent-dark: #8a1115;
-  --border-soft: #e9e9ee;
-
-  --text: #2b2b2b;
-  --text-strong: #111111;
-  --bg: #ffffff;      /* фон секций */
-  --bg-page: #ffffff; /* общий фон страницы */
-
-  --font-ui: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial,
-    sans-serif;
-  --font-head: "Orbitron", "Montserrat", sans-serif;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-/* ====== БАЗА / ГЛОБАЛ ====== */
-
-/* Подсказываем браузерам и webview: сайт СВЕТЛЫЙ */
 html {
-  color-scheme: light;
-  background-color: var(--bg-page);
-  scroll-behavior: smooth; /* плавный скролл по якорям */
+  color-scheme: only light;
+  background: var(--ink);
+  scroll-behavior: smooth;
 }
 
 html,
 body,
 #root {
-  height: 100%;
+  min-height: 100%;
 }
 
 body {
   margin: 0;
-  font-family: var(--font-ui);
-  color: var(--text);
-  background-color: var(--bg-page);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   max-width: 100%;
   overflow-x: hidden;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* ====== ТИПОГРАФИКА ====== */
+body::selection {
+  color: #fff;
+  background: var(--accent);
+}
 
-/* Заголовки — техно/ретро вайб */
+img {
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:where(a, button, input):focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 4px;
+}
+
 h1,
 h2,
 h3,
-.hero-title,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3,
 .section-title,
 .heading-strong {
-  font-family: var(--font-head);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-strong);
 }
 
-/* Подзаголовки / названия продуктов */
-h4,
-.subtitle,
-.product-name {
-  font-family: var(--font-ui);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: #222;
+p {
+  line-height: 1.7;
 }
 
-/* Обычные тексты */
-p,
-.description,
-.text,
-.paragraph {
-  font-family: var(--font-ui);
-  font-weight: 400;
-  color: #333;
-  line-height: 1.6;
-}
-
-/* ====== КНОПКИ / CTA ====== */
-.button,
-.btn {
-  @apply inline-block;
-  font-family: var(--font-head);
-  text-transform: uppercase;
+.section-index {
+  margin-bottom: 18px;
+  color: rgba(34, 43, 49, 0.6);
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-
-  padding: 14px 22px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
-  transition: 0.2s ease;
+  letter-spacing: 0.2em;
 }
 
-.button:hover,
-.btn:hover {
-  background: var(--accent-dark);
-  transform: translateY(-1px);
+.frame-corner {
+  position: absolute;
+  z-index: 5;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
 }
 
-/* ====== ХЕДЕР / НАВИГАЦИЯ ====== */
-.header,
-.nav,
-.nav-link,
-.logo-title {
-  font-family: var(--font-ui);
+.frame-corner--tl {
+  top: 12px;
+  left: 12px;
+  border-top: 1px solid var(--accent-bright);
+  border-left: 1px solid var(--accent-bright);
 }
 
-/* ЛОГОТИП — не теряется на светлом фоне */
-.logo-img {
-  width: 90px;
-  height: 90px;
-  object-fit: contain;
-  image-rendering: -webkit-optimize-contrast;
-  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.25));
+.frame-corner--tr {
+  top: 12px;
+  right: 12px;
+  border-top: 1px solid var(--accent-bright);
+  border-right: 1px solid var(--accent-bright);
 }
 
-/* Герой точно белый (под аптечную тему) */
-.hero {
-  background-color: #ffffff;
-  color: #111111;
+.frame-corner--bl {
+  bottom: 12px;
+  left: 12px;
+  border-bottom: 1px solid var(--accent-bright);
+  border-left: 1px solid var(--accent-bright);
+}
+
+.frame-corner--br {
+  right: 12px;
+  bottom: 12px;
+  border-right: 1px solid var(--accent-bright);
+  border-bottom: 1px solid var(--accent-bright);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

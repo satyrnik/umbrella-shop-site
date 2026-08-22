@@ -1,418 +1,265 @@
-/* ============================================================
-   UMBRELLA HEADER — WHITE + NEON PULSE + ADAPTIVE + BURGER
-   ============================================================ */
-
-@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Montserrat:wght@500;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Play:wght@500;600;700&display=swap&subset=latin,cyrillic");
-
-:root {
-  --font-ui: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-logo: "Orbitron", "Play", "Montserrat", sans-serif;
-
-  --accent: #b0181d;
-  --border-soft: #e9e9ee;
-  --shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-  --transition: all 0.28s ease;
-}
-
-/* ================= HEADER ================= */
 #site-header.header {
   position: fixed;
-  inset: 0 0 auto 0;
-  width: 100%;
+  inset: 0 0 auto;
   z-index: 9999;
+  height: var(--header-h);
+  background:
+    linear-gradient(90deg, rgba(210, 13, 27, 0.08), transparent 28%),
+    rgba(4, 7, 10, 0.56);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(15px) saturate(1.2);
+  -webkit-backdrop-filter: blur(15px) saturate(1.2);
+  transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
 
-  height: 90px;
-  min-height: 90px;
+#site-header.header::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  width: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-bright));
+  box-shadow: 0 0 12px rgba(255, 51, 71, 0.8);
+}
 
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(14px) saturate(1.8);
-  -webkit-backdrop-filter: blur(14px) saturate(1.8);
-  border-bottom: 1px solid var(--border-soft);
-  box-shadow: var(--shadow);
-  font-family: var(--font-ui);
-
-  transition:
-    height 0.2s ease,
-    padding 0.2s ease,
-    background-color 0.28s ease,
-    box-shadow 0.28s ease,
-    backdrop-filter 0.28s ease,
-    transform 0.28s ease;
+#site-header.header-scrolled,
+#site-header.header--menu-open {
+  background: rgba(5, 8, 11, 0.94);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.34);
 }
 
 .header-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  height: 100%;
-  padding: 18px 24px;
-
   display: flex;
   align-items: center;
-  gap: 24px;
-}
-
-/* ============================================================== */
-/* ====================== LOGO + PULSE ========================== */
-/* ============================================================== */
-
-@property --p {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-@property --boost {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-@keyframes brandPulse {
-  0% {
-    --p: 0;
-  }
-  50% {
-    --p: 1;
-  }
-  100% {
-    --p: 0;
-  }
+  width: min(100% - 40px, var(--content-w));
+  height: 100%;
+  margin: 0 auto;
+  gap: 28px;
 }
 
 .logo {
-  display: flex;
+  display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+  min-width: max-content;
+  color: #fff;
   text-decoration: none;
-  color: inherit;
-
-  transform-origin: left center;
-  transition: var(--transition);
-  animation: brandPulse 1.6s ease-in-out infinite;
-
-  --boost: 0;
 }
 
 .logo-img {
-  width: 64px;
-  height: 64px;
+  width: 50px;
+  height: 50px;
   object-fit: contain;
-  image-rendering: -webkit-optimize-contrast;
+  filter: drop-shadow(0 0 12px rgba(225, 13, 27, 0.5));
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
 
-  filter: drop-shadow(
-      0 0 calc(4px + 8px * (var(--p) + var(--boost)))
-        rgba(225, 6, 0, calc(0.25 + 0.35 * (var(--p) + var(--boost))))
-    )
-    drop-shadow(
-      0 0 calc(8px + 16px * (var(--p) + var(--boost)))
-        rgba(225, 6, 0, calc(0.15 + 0.25 * (var(--p) + var(--boost))))
-    );
+.logo:hover .logo-img {
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 0 22px rgba(255, 35, 55, 0.8));
+}
+
+.logo-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
 .logo-title {
+  color: #f8f9fa;
   font-family: var(--font-logo);
+  font-size: 20px;
   font-weight: 700;
-  font-size: 30px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #111;
-
-  text-shadow:
-    0 0 calc(1px + 1px * (var(--p) + var(--boost)))
-      rgba(255, 255, 255, calc(0.35 + 0.15 * (var(--p) + var(--boost)))),
-    0 0 calc(4px + 8px * (var(--p) + var(--boost)))
-      rgba(225, 6, 0, calc(0.25 + 0.45 * (var(--p) + var(--boost))));
+  line-height: 1;
+  letter-spacing: 0.09em;
 }
 
 .logo-red {
-  color: var(--accent);
+  color: var(--accent-bright);
 }
 
-.logo:hover {
-  animation: none;
-  --p: 0.6;
-  --boost: 0.3;
-  transform: scale(1.07);
+.logo-meta {
+  color: rgba(255, 255, 255, 0.46);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
-
-.logo:focus,
-.logo:focus-visible {
-  outline: none;
-}
-
-@media (pointer: coarse) {
-  .logo:hover {
-    animation: brandPulse 1.6s ease-in-out infinite;
-    transform: none;
-    --p: 0;
-    --boost: 0;
-  }
-
-  .logo:active {
-    animation: none;
-    --p: 0.6;
-    --boost: 0.3;
-    transform: scale(1.07);
-  }
-}
-
-/* ============================================================== */
-/* =========================== NAV ============================== */
-/* ============================================================== */
 
 .nav {
-  margin-left: auto;
-  padding-left: 32px;
   display: flex;
-  gap: 24px;
-  text-transform: uppercase;
-  font-weight: 700;
-  letter-spacing: 0.08em;
   align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  gap: clamp(14px, 1.8vw, 26px);
 }
 
 .nav-link {
   position: relative;
-  color: #3b3f45;
+  padding: 22px 0 20px;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-decoration: none;
-  padding-bottom: 6px;
-  font-size: 13px;
-  transition: var(--transition);
+  text-transform: uppercase;
   white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-link::before {
+  content: attr(data-index);
+  position: absolute;
+  top: 11px;
+  left: 0;
+  color: rgba(255, 255, 255, 0.26);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0;
 }
 
 .nav-link::after {
   content: "";
   position: absolute;
-  bottom: 0;
+  right: 0;
+  bottom: 13px;
   left: 0;
-
-  width: 0%;
-  height: 2px;
-
-  background: var(--accent);
-  border-radius: 2px;
-  transition: width 0.25s ease;
+  height: 1px;
+  background: var(--accent-bright);
+  box-shadow: 0 0 8px rgba(255, 51, 71, 0.8);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
 }
 
-.nav-link:hover {
-  color: #111;
-}
-.nav-link:hover::after {
-  width: 100%;
-}
-
+.nav-link:hover,
 .nav-link.active {
-  color: var(--accent);
+  color: #fff;
 }
+
+.nav-link:hover::after,
 .nav-link.active::after {
-  width: 100%;
+  transform: scaleX(1);
 }
 
-/* блок языков внутри бургер-меню */
-.nav-lang-mobile {
-  display: none;
-  width: 100%;
-  margin-top: 10px;
-
-  /* чтобы можно было прижать кнопку и дропдаун к левому краю
-     и не растягивать их на всю ширину */
-  display: none;
-  flex-direction: column;
-  align-items: flex-start;
+.nav-link.active::before {
+  color: var(--accent-bright);
 }
 
-/* ============================================================== */
-/* ==================== LANGUAGE SWITCHER ======================= */
-/* ============================================================== */
-
-/* десктопная кнопка языков теперь обычный flex-элемент в header-inner */
 .header-lang-floating {
+  position: relative;
   display: flex;
   align-items: center;
-  position: relative; /* для дропдауна */
-}
-
-.nav-lang-floating-mobile {
-  position: absolute;
-  top: 95px;
-  right: 16px;
-  z-index: 2000;
-  display: none; /* включаем только в media */
 }
 
 .lang-btn-main {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-
-  background:
-    radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.15), transparent 45%),
-    rgba(5, 5, 9, 0.96);
-  color: #f9fafb;
-
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 11px;
+  color: #eef1f3;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
   cursor: pointer;
-  outline: none;
-
-  box-shadow:
-    0 0 10px rgba(0, 0, 0, 0.4),
-    0 0 12px rgba(176, 24, 29, 0.3);
-
-  transition: transform 0.16s ease, box-shadow 0.16s ease,
-    filter 0.16s ease;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .lang-btn-main:hover {
-  transform: translateY(-1px);
-  filter: saturate(1.05);
-  box-shadow:
-    0 0 16px rgba(0, 0, 0, 0.45),
-    0 0 18px rgba(176, 24, 29, 0.5);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 51, 71, 0.65);
 }
 
-.lang-flag {
-  flex: 0 0 auto;
+.lang-flag,
+.lang-option-flag {
+  display: flex;
 }
 
-.lang-flag img {
-  height: 16px;      /* фиксируем только высоту */
-  width: auto;       /* ширина по естественным пропорциям флага */
-  border-radius: 999px;
-  object-fit: cover;
+.lang-flag img,
+.lang-option-flag img {
   display: block;
-}
-
-.lang-label {
-  white-space: nowrap;
+  width: 18px;
+  height: 13px;
+  object-fit: cover;
+  border-radius: 1px;
 }
 
 .lang-caret {
-  font-size: 10px;
-  opacity: 0.85;
+  color: var(--accent-bright);
+  font-size: 9px;
 }
 
 .lang-dropdown {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 10px);
   right: 0;
-
-  min-width: 90px;
-  padding: 6px 4px;
-
-  background: rgba(5, 5, 9, 0.98);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.7),
-    0 0 20px rgba(176, 24, 29, 0.35);
-
+  z-index: 20;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  width: 116px;
+  padding: 5px;
+  background: rgba(7, 10, 13, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top-color: var(--accent-bright);
+  border-radius: 3px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
 }
 
 .lang-option {
-  width: 100%;
-  padding: 6px 10px;
-  border-radius: 12px;
-  border: none;
-  background: transparent;
   display: flex;
   align-items: center;
-  gap: 8px;
-
-  font-size: 12px;
-  color: #e5e7eb;
+  gap: 9px;
+  width: 100%;
+  padding: 8px;
+  color: rgba(255, 255, 255, 0.72);
+  background: transparent;
+  border: 0;
+  border-radius: 2px;
   cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 10px;
   text-align: left;
-
-  transition: background 0.16s ease, color 0.16s ease;
 }
 
-.lang-option:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
-}
-
+.lang-option:hover,
 .lang-option--active {
-  background: rgba(176, 24, 29, 0.85);
   color: #fff;
+  background: rgba(210, 13, 27, 0.7);
 }
-
-.lang-option-flag img {
-  width: 16px;
-  height: 16px;
-  border-radius: 999px;
-  object-fit: cover;
-}
-
-.lang-option-label {
-  white-space: nowrap;
-}
-
-/* компактная кнопка языков в мобильном меню */
-.lang-btn-main--mobile {
-  width: auto;                 /* больше не растягиваем на 100% */
-  align-self: flex-start;      /* прижата к левому краю списка */
-  justify-content: flex-start;
-  max-width: 240px;            /* чтобы текст не делал супердлинную таблетку */
-}
-
-.lang-dropdown--mobile {
-  position: static;
-  margin-top: 6px;
-  border-radius: 14px;
-  box-shadow:
-    0 10px 24px rgba(0, 0, 0, 0.6),
-    0 0 16px rgba(176, 24, 29, 0.35);
-
-  /* ключевые правки */
-  display: inline-flex;       /* не занимать всю ширину */
-  align-self: flex-start;     /* прижать к левому краю .nav-lang-mobile */
-  width: auto;
-  max-width: 260px;
-}
-
-/* ============================================================== */
-/* ======================== BURGER ============================== */
-/* ============================================================== */
 
 .nav-toggle {
   display: none;
-  width: 38px;
-  height: 32px;
-  background: transparent;
-  border: none;
-
-  flex-direction: column;
   align-items: center;
   justify-content: center;
+  flex-direction: column;
   gap: 5px;
-
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
   cursor: pointer;
 }
 
 .nav-toggle-line {
-  width: 22px;
-  height: 2px;
-  background: #111;
-  border-radius: 999px;
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
+  width: 19px;
+  height: 1px;
+  background: #fff;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .nav-toggle--open .nav-toggle-line:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(6px) rotate(45deg);
 }
 
 .nav-toggle--open .nav-toggle-line:nth-child(2) {
@@ -420,121 +267,72 @@
 }
 
 .nav-toggle--open .nav-toggle-line:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-6px) rotate(-45deg);
 }
 
-/* ============================================================== */
-/* ===================== SCROLLED HEADER ======================== */
-/* ============================================================== */
-
-.header-scrolled {
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(18px) saturate(2);
-  -webkit-backdrop-filter: blur(18px) saturate(2);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+.nav-lang-floating-mobile {
+  display: none;
 }
 
-.header-scrolled .header-inner {
-  padding-top: 10px;
-  padding-bottom: 10px;
-}
-
-/* ============================================================== */
-/* ========================= ADAPTIVE =========================== */
-/* ============================================================== */
-
-@media (max-width: 1160px) {
-  .header-inner {
-    padding: 14px 18px;
-    gap: 18px;
-  }
-
-  .nav {
-    gap: 18px;
-  }
-
-  .nav-link {
-    font-size: 12px;
-  }
-}
-
-/* бургер и mobile-режим с 1270px (можешь подстроить под глаз) */
-@media (max-width: 1220px) {
-  #site-header.header {
-    height: 78px;
-    min-height: 78px;
-  }
-
-  .header-inner {
-    padding: 10px 16px;
-    gap: 12px;
-  }
-
+@media (max-width: 1080px) {
   .nav-toggle {
     display: flex;
-    margin-left: auto;
+  }
+
+  .header-lang-floating {
+    display: none;
   }
 
   .nav {
     position: absolute;
     top: 100%;
-    left: 0;
     right: 0;
-
-    background: rgba(255, 255, 255, 0.98);
-    border-bottom: 1px solid var(--border-soft);
-    padding: 14px 18px;
-
+    left: 0;
     display: none;
+    align-items: stretch;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-
-    margin-left: 0;
+    gap: 0;
+    padding: 22px max(20px, calc((100% - var(--content-w)) / 2));
+    background: rgba(5, 8, 11, 0.98);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   .nav--open {
     display: flex;
   }
 
+  .nav-link {
+    padding: 14px 0 14px 38px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+  }
+
+  .nav-link::before {
+    top: 15px;
+  }
+
+  .nav-link::after {
+    right: auto;
+    bottom: -1px;
+    width: 86px;
+  }
+
   .nav-lang-floating-mobile {
+    position: absolute;
+    top: calc(100% + 18px);
+    right: 20px;
+    z-index: 30;
     display: block;
   }
 
-  /* плавающий переключатель языков скрываем */
-  .header-lang-floating {
-    display: none;
-  }
-
-  /* языки внутри меню показываем */
-  .nav-lang-mobile {
-    display: flex;
+  .lang-dropdown--mobile {
+    top: calc(100% + 7px);
   }
 }
 
-@media (max-width: 640px) {
-  .logo-title {
-    font-size: 22px;
-    letter-spacing: 0.14em;
-  }
-
-  .nav-link {
-    font-size: 14px;
-  }
-
-  .lang-btn-main {
-    font-size: 11px;
-    padding: 4px 10px;
-  }
-}
-
-
-/* СУПЕР-УЗКИЕ ЭКРАНЫ — ЧТОБЫ БУРГЕР НЕ ЗАЕЗЖАЛ НА ЛОГО */
-@media (max-width: 480px) {
-
+@media (max-width: 600px) {
   .header-inner {
-    padding: 8px 10px;
-    gap: 8px;
+    width: min(100% - 24px, var(--content-w));
   }
 
   .logo {
@@ -542,21 +340,121 @@
   }
 
   .logo-img {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
   }
 
   .logo-title {
-    font-size: 18px;
-    letter-spacing: 0.10em;
+    font-size: 15px;
+    letter-spacing: 0.07em;
   }
 
-  .nav-toggle {
-    width: 34px;
-    height: 28px;
+  .logo-meta {
+    font-size: 6px;
+    letter-spacing: 0.09em;
+  }
+
+  .nav-lang-floating-mobile {
+    top: calc(100% + 14px);
+    right: 12px;
   }
 }
 
+/* ================= LIGHT CLINICAL THEME ================= */
+#site-header.header {
+  background:
+    linear-gradient(90deg, rgba(210, 13, 27, 0.06), transparent 32%),
+    rgba(255, 255, 255, 0.9);
+  border-bottom-color: rgba(35, 42, 47, 0.14);
+  box-shadow: 0 8px 28px rgba(52, 61, 67, 0.08);
+}
 
+#site-header.header-scrolled,
+#site-header.header--menu-open {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: rgba(35, 42, 47, 0.16);
+  box-shadow: 0 12px 34px rgba(45, 54, 60, 0.13);
+}
 
+.logo-title {
+  color: #20262b;
+}
 
+.logo-meta {
+  color: rgba(38, 47, 53, 0.58);
+  font-size: 10px;
+}
+
+.nav-link {
+  color: rgba(31, 39, 45, 0.68);
+  font-size: 13px;
+}
+
+.nav-link::before {
+  color: rgba(40, 49, 55, 0.42);
+  font-size: 10px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #151a1e;
+}
+
+.lang-btn-main {
+  color: #22292e;
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(36, 44, 50, 0.2);
+  font-size: 12px;
+}
+
+.lang-btn-main:hover {
+  background: #fff;
+  border-color: rgba(210, 13, 27, 0.48);
+}
+
+.lang-dropdown {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(35, 43, 49, 0.16);
+  border-top-color: var(--accent);
+  box-shadow: 0 18px 40px rgba(38, 46, 52, 0.18);
+}
+
+.lang-option {
+  color: rgba(31, 39, 45, 0.74);
+  font-size: 12px;
+}
+
+.lang-option:hover,
+.lang-option--active {
+  color: #fff;
+}
+
+.nav-toggle {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(31, 39, 45, 0.2);
+}
+
+.nav-toggle-line {
+  background: #1d2429;
+}
+
+@media (max-width: 1080px) {
+  .nav {
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom-color: rgba(35, 42, 47, 0.14);
+  }
+
+  .nav-link {
+    border-bottom-color: rgba(35, 42, 47, 0.09);
+  }
+}
+
+@media (max-width: 600px) {
+  .logo-title {
+    font-size: 17px;
+  }
+
+  .logo-meta {
+    font-size: 8px;
+  }
+}

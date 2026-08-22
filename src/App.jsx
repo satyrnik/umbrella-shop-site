@@ -12,10 +12,6 @@ import Footer from "./components/Footer";
 // стили
 import "./styles/header.css";
 import "./styles/sections.css";
-import "./styles/hero.css";
-import "./styles/quality.css";
-import "./styles/certificates.css";
-import "./styles/verify.css";
 
 const LANG_LABEL = {
   en: "EN",
@@ -26,11 +22,45 @@ const LANG_LABEL = {
   it: "IT",
 };
 
+const A11Y_LABELS = {
+  en: {
+    openMenu: "Open navigation",
+    closeMenu: "Close navigation",
+    chooseLanguage: "Choose language",
+  },
+  ru: {
+    openMenu: "Открыть навигацию",
+    closeMenu: "Закрыть навигацию",
+    chooseLanguage: "Выбрать язык",
+  },
+  de: {
+    openMenu: "Navigation öffnen",
+    closeMenu: "Navigation schließen",
+    chooseLanguage: "Sprache auswählen",
+  },
+  es: {
+    openMenu: "Abrir navegación",
+    closeMenu: "Cerrar navegación",
+    chooseLanguage: "Elegir idioma",
+  },
+  fr: {
+    openMenu: "Ouvrir la navigation",
+    closeMenu: "Fermer la navigation",
+    chooseLanguage: "Choisir la langue",
+  },
+  it: {
+    openMenu: "Apri navigazione",
+    closeMenu: "Chiudi navigazione",
+    chooseLanguage: "Scegli lingua",
+  },
+};
+
 function AppInner() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
 
   const { t, lang, setLang } = useI18n();
+  const a11y = A11Y_LABELS[lang] || A11Y_LABELS.en;
 
   useEffect(() => {
     // тут только реальные секции страницы
@@ -108,19 +138,38 @@ function AppInner() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
+    let hashScrollFrame;
     const initialHash = window.location.hash.replace("#", "");
     if (initialHash) {
       const target = document.getElementById(initialHash);
       if (target) {
         target.classList.add("section-visible");
         setActive(initialHash);
+        hashScrollFrame = window.requestAnimationFrame(() => {
+          target.scrollIntoView({ block: "start" });
+        });
       }
     }
 
     return () => {
       io.disconnect();
       window.removeEventListener("scroll", handleScroll);
+      if (hashScrollFrame) {
+        window.cancelAnimationFrame(hashScrollFrame);
+      }
     };
+  }, []);
+
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setLangOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
   }, []);
 
   const handleNavClick = () => {
@@ -141,14 +190,24 @@ function AppInner() {
       >
         <div className="header-inner">
           {/* ЛОГОТИП */}
-          <a href="#hero" className="logo" aria-label="Umbrella Shop">
+          <a
+            href="#hero"
+            className="logo"
+            aria-label="Umbrella Shop"
+            onClick={handleNavClick}
+          >
             <img
               src="/umbrella-logo.png"
               alt="Umbrella logo"
               className="logo-img"
+              width="64"
+              height="64"
             />
-            <span className="logo-title">
-              <span className="logo-red">UMBRELLA</span>&nbsp;SHOP
+            <span className="logo-copy">
+              <span className="logo-title">
+                <span className="logo-red">UMBRELLA</span>&nbsp;SHOP
+              </span>
+              <span className="logo-meta">Research facility / UA-01</span>
             </span>
           </a>
 
@@ -158,6 +217,10 @@ function AppInner() {
               <button
                 type="button"
                 className="lang-btn-main lang-btn-main--mobile"
+                aria-label={a11y.chooseLanguage}
+                aria-expanded={langOpen}
+                aria-controls="mobile-language-menu"
+                aria-haspopup="menu"
                 onClick={() => setLangOpen((v) => !v)}
               >
                 <span className="lang-flag">
@@ -173,7 +236,11 @@ function AppInner() {
               </button>
 
               {langOpen && (
-                <div className="lang-dropdown lang-dropdown--mobile">
+                <div
+                  id="mobile-language-menu"
+                  className="lang-dropdown lang-dropdown--mobile"
+                  role="menu"
+                >
                   {AVAILABLE_LANGS.map((l) => (
                     <button
                       key={l.code}
@@ -183,6 +250,8 @@ function AppInner() {
                           ? "lang-option lang-option--active"
                           : "lang-option"
                       }
+                      role="menuitemradio"
+                      aria-checked={l.code === lang}
                       onClick={() => handleLangSelect(l.code)}
                     >
                       <span className="lang-option-flag">
@@ -202,24 +271,29 @@ function AppInner() {
           )}
 
           {/* НАВИГАЦИЯ */}
-          <nav className={`nav ${menuOpen ? "nav--open" : ""}`}>
-            <a href="#hero" className="nav-link" onClick={handleNavClick}>
+          <nav
+            id="primary-navigation"
+            className={`nav ${menuOpen ? "nav--open" : ""}`}
+            aria-label="Primary navigation"
+          >
+            <a href="#hero" className="nav-link" data-index="01" onClick={handleNavClick}>
               {t("nav.main") ?? "Main"}
             </a>
-            <a href="#products" className="nav-link" onClick={handleNavClick}>
+            <a href="#products" className="nav-link" data-index="02" onClick={handleNavClick}>
               {t("nav.products") ?? "Products"}
             </a>
-            <a href="#quality" className="nav-link" onClick={handleNavClick}>
+            <a href="#quality" className="nav-link" data-index="03" onClick={handleNavClick}>
               {t("nav.quality") ?? "Quality"}
             </a>
             <a
               href="#certificates"
               className="nav-link"
+              data-index="04"
               onClick={handleNavClick}
             >
               {t("nav.certificates") ?? "Certificates"}
             </a>
-            <a href="#verify" className="nav-link" onClick={handleNavClick}>
+            <a href="#verify" className="nav-link" data-index="05" onClick={handleNavClick}>
               {t("nav.verify") ?? "Verify"}
             </a>
           </nav>
@@ -228,7 +302,9 @@ function AppInner() {
           <button
             type="button"
             className={`nav-toggle ${menuOpen ? "nav-toggle--open" : ""}`}
-            aria-label="Toggle navigation"
+            aria-label={menuOpen ? a11y.closeMenu : a11y.openMenu}
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
             onClick={() => {
               setMenuOpen((v) => !v);
               setLangOpen(false);
@@ -244,6 +320,10 @@ function AppInner() {
             <button
               type="button"
               className="lang-btn-main"
+              aria-label={a11y.chooseLanguage}
+              aria-expanded={langOpen}
+              aria-controls="desktop-language-menu"
+              aria-haspopup="menu"
               onClick={() => setLangOpen((v) => !v)}
             >
               <span className="lang-flag">
@@ -259,7 +339,11 @@ function AppInner() {
             </button>
 
             {langOpen && (
-              <div className="lang-dropdown">
+              <div
+                id="desktop-language-menu"
+                className="lang-dropdown"
+                role="menu"
+              >
                 {AVAILABLE_LANGS.map((l) => (
                   <button
                     key={l.code}
@@ -269,6 +353,8 @@ function AppInner() {
                         ? "lang-option lang-option--active"
                         : "lang-option"
                     }
+                    role="menuitemradio"
+                    aria-checked={l.code === lang}
                     onClick={() => handleLangSelect(l.code)}
                   >
                     <span className="lang-option-flag">

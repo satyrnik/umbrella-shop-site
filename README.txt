@@ -1,15 +1,19 @@
-Ambrella (Vite + React + Tailwind)
+Umbrella Shop (Vite + React)
 
 1) Установи зависимости:
-   npm install
+   npm ci
 
 2) Запусти локально:
    npm run dev
 
 3) Открой адрес из консоли (обычно http://localhost:5173/)
 
-Структура:
-- src/AmbrellaV3.jsx — твой основной компонент (можешь править)
-- src/App.jsx — обёртка
-- src/index.css — Tailwind
-- tailwind.config.js, postcss.config.js — конфиги
+Основные файлы:
+- src/App.jsx — шапка, навигация и сборка секций
+- src/components — секции сайта
+- src/styles — стили секций
+- src/i18n.js — переводы
+- src/data/codes.js — временный клиентский список кодов проверки
+
+Production-сборка:
+   npm run build

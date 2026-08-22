@@ -1,121 +1,33 @@
 @import "./variables.css";
 
-/* =========================================================
-   БАЗОВАЯ РАЗМЕТКА: MAIN + СЕКЦИИ
-   ========================================================= */
-
-/* Отступ сверху под фиксированный header */
 main {
-  padding-top: var(--header-h);
+  padding-top: 0;
 }
-
-/* Базовая сетка секций (если где-то используешь .section) */
-.section {
-  min-height: 100vh; /* секция на весь экран */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-
-  /* якоря не прячутся под высокий header */
-  scroll-margin-top: calc(var(--header-h) + 12px);
-}
-
-.section__inner {
-  max-width: 900px;
-  padding: 40px 20px;
-}
-
-/* =========================================================
-   ТИПОГРАФИКА СЕКЦИЙ
-   ========================================================= */
-
-.section__title {
-  font-family: "Orbitron", "Montserrat", sans-serif;
-  font-weight: 700;
-  font-size: 40px;
-  margin: 0 0 12px;
-  letter-spacing: 0.06em;
-  color: var(--accent, #b0181d);
-}
-
-.section__text {
-  font-family: var(--font-ui, "Montserrat"), system-ui, -apple-system,
-    "Segoe UI", Roboto, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #333;
-  margin: 0 auto;
-  max-width: 640px;
-}
-
-/* =========================================================
-   ВИЗУАЛЬНЫЕ МОДИФИКАТОРЫ (ФОНЫ ДЛЯ БЛОКОВ)
-   ========================================================= */
-
-.section--products {
-  background: linear-gradient(180deg, #fafafa 0%, #f0f0f0 100%);
-  border-top: 1px solid #ececf2;
-}
-
-.section--about {
-  background: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
-  border-top: 1px solid #ececf2;
-}
-
-/* =========================================================
-   АНИМАЦИЯ ПОЯВЛЕНИЯ СЕКЦИЙ
-   ========================================================= */
-
-/* Исходное состояние: секция немного "приглушена" */
-.section-anim {
-  opacity: 0.25; /* было 0 — вообще пусто; так мягче */
-  transform: none; /* ВАЖНО: без translateY, чтобы не сбивать якоря */
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-/* Когда секция попала в зону видимости */
-.section-visible {
-  opacity: 1;
-  transform: translateY(0); /* по факту = none, но оставим для совместимости */
-}
-
-/* =========================================================
-   ДОП. ОТСТУПЫ ДЛЯ КОНКРЕТНЫХ ЯКОРЕЙ
-   (если секции не используют .section, это их спасёт)
-   ========================================================= */
 
 #hero,
 #products,
 #quality,
 #certificates,
+#verify,
 #about {
-  scroll-margin-top: 90px; /* подгони под свой реальный header при необходимости */
+  scroll-margin-top: var(--header-h);
 }
 
-/* =========================================================
-   АДАПТИВ
-   ========================================================= */
-
-@media (max-width: 940px) {
-  #hero,
-  #products,
-  #quality,
-  #certificates,
-  #about {
-    scroll-margin-top: 78px; /* под хедер 78px + небольшой запас */
-  }
+.section-anim {
+  opacity: 0.36;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-@media (max-width: 640px) {
-  .section__title {
-    font-size: 32px;
-  }
-
-  .section__text {
-    font-size: 15px;
-  }
+.section-anim.section-visible,
+#products.section-anim,
+#products.section-visible {
+  opacity: 1;
+  transform: none;
 }
 
-
-
+@media (max-width: 760px) {
+  :root {
+    --header-h: 64px;
+  }
+}

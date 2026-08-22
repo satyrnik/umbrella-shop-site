@@ -1,0 +1,22 @@
+.facility-mark {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  opacity: 0.075;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  user-select: none;
+}
+
+.facility-mark img {
+  display: block;
+  width: clamp(100px, 8vw, 150px);
+  height: auto;
+  filter: grayscale(0.72) contrast(0.88);
+}
+
+@media (max-width: 900px) {
+  .facility-mark {
+    display: none;
+  }
+}

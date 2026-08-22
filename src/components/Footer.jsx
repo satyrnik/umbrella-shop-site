@@ -1,4 +1,3 @@
-// src/components/Footer.jsx
 import React from "react";
 import "../styles/footer.css";
 import { useI18n } from "../i18n";
@@ -8,78 +7,57 @@ export default function Footer() {
 
   return (
     <footer className="footer" id="about">
-      <div className="footer-inner">
+      <div className="footer-statusbar">
+        <span><i aria-hidden="true" /> UMBRELLA FACILITY ONLINE</span>
+        <span>RESEARCH DIVISION / SECURE CHANNEL</span>
+      </div>
 
-        {/* BRAND */}
+      <div className="footer-inner">
         <div className="footer-brand">
           <img
             src="/umbrella-logo.png"
             alt="Umbrella Logo"
             className="footer-logo"
+            width="58"
+            height="58"
           />
 
           <div className="footer-brand-text">
             <div className="footer-title">
               <span className="footer-title-red">UMBRELLA</span> SHOP
             </div>
-            <p className="footer-slogan">
-              {t("footer.slogan")}
-            </p>
+            <p className="footer-slogan">{t("footer.slogan")}</p>
+            <span className="footer-facility-id">FACILITY ID / UA-01</span>
           </div>
         </div>
 
-
-        {/* CONTACTS */}
-        <div className="footer-contacts">
-          <h3>{t("footer.contacts.title")}</h3>
-
+        <div className="footer-column footer-contacts">
+          <h3><span>01</span>{t("footer.contacts.title")}</h3>
           <ul>
-            <li>
-              <span className="icon-text">📧</span>
-              <a href="mailto:info@umbrella-shop.com">
-                info@umbrella-shop.com
-              </a>
-            </li>
-
-            <li>
-              <span className="icon-text">💬</span>
-              <a href="https://t.me/" target="_blank" rel="noreferrer">
-                {t("footer.contacts.telegram")}
-              </a>
-            </li>
-
-            <li>
-              <span className="icon-text">☎️</span>
-              <a href="tel:+380000000000">
-                +38 (000) 000-00-00
-              </a>
-            </li>
+            <li><i aria-hidden="true" /><a href="mailto:info@umbrella-shop.com">info@umbrella-shop.com</a></li>
+            <li><i aria-hidden="true" /><a href="https://t.me/" target="_blank" rel="noreferrer">{t("footer.contacts.telegram")}</a></li>
+            <li><i aria-hidden="true" /><a href="tel:+380000000000">+38 (000) 000-00-00</a></li>
           </ul>
         </div>
 
-
-        {/* SOCIAL */}
-        <div className="footer-socials">
-          <h3>{t("footer.social.title")}</h3>
-
+        <div className="footer-column footer-socials">
+          <h3><span>02</span>{t("footer.social.title")}</h3>
           <ul>
             <li>
               <a href="https://instagram.com" target="_blank" rel="noreferrer">
-                <span className="icon"><img src="/icons/inst.svg" /></span>
+                <span className="icon"><img src="/icons/inst.svg" alt="" aria-hidden="true" /></span>
                 Instagram
               </a>
             </li>
-
             <li>
               <a href="https://t.me/" target="_blank" rel="noreferrer">
-                <span className="icon"><img src="/icons/tg.svg" /></span>
+                <span className="icon"><img src="/icons/tg.svg" alt="" aria-hidden="true" /></span>
                 Telegram
               </a>
             </li>
-
             <li>
               <a href="https://youtube.com" target="_blank" rel="noreferrer">
-                <span className="icon"><img src="/icons/yt.svg" /></span>
+                <span className="icon"><img src="/icons/yt.svg" alt="" aria-hidden="true" /></span>
                 YouTube
               </a>
             </li>
@@ -89,6 +67,7 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <p>{t("footer.bottom")}</p>
+        <span>RESEARCH USE ONLY / REV. 2026</span>
       </div>
     </footer>
   );
