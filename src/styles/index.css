@@ -13,8 +13,21 @@
 
 html {
   color-scheme: only light;
-  background: var(--ink);
+  background: #f2f4f5;
   scroll-behavior: smooth;
+}
+
+/*
+ * Android in-app browsers may algorithmically darken pages that do not
+ * advertise their own dark-mode handling. We handle that preference here,
+ * while intentionally preserving the brand's light clinical palette.
+ */
+@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    color-scheme: only light;
+    background-color: #f2f4f5;
+  }
 }
 
 html,
@@ -27,7 +40,7 @@ body {
   margin: 0;
   max-width: 100%;
   overflow-x: hidden;
-  background: var(--ink);
+  background: #f2f4f5;
   color: var(--text);
   font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
