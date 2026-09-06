@@ -193,7 +193,7 @@ const translations = {
         title: "Follow us",
       },
 
-      bottom: "© Umbrella Shop. All rights reserved.",
+      bottom: "© Umbrella Pharmaceuticals. All rights reserved.",
     },
   },
 
@@ -370,7 +370,7 @@ const translations = {
         title: "Мы в соцсетях",
       },
 
-      bottom: "© Umbrella Shop. Все права защищены.",
+      bottom: "© Umbrella Pharmaceuticals. Все права защищены.",
     },
   },
 
@@ -548,7 +548,7 @@ const translations = {
         title: "Folge uns",
       },
 
-      bottom: "© Umbrella Shop. Alle Rechte vorbehalten.",
+      bottom: "© Umbrella Pharmaceuticals. Alle Rechte vorbehalten.",
     },
   },
 
@@ -730,7 +730,7 @@ const translations = {
         title: "Síguenos",
       },
 
-      bottom: "© Umbrella Shop. Todos los derechos reservados.",
+      bottom: "© Umbrella Pharmaceuticals. Todos los derechos reservados.",
     },
   },
 
@@ -909,7 +909,7 @@ const translations = {
         title: "Nous suivre",
       },
 
-      bottom: "© Umbrella Shop. Tous droits réservés.",
+      bottom: "© Umbrella Pharmaceuticals. Tous droits réservés.",
     },
   },
     /* ================= ITALIAN ================= */
@@ -1091,7 +1091,7 @@ const translations = {
         title: "Siamo sui social",
       },
 
-      bottom: "© Umbrella Shop. Tutti i diritti riservati.",
+      bottom: "© Umbrella Pharmaceuticals. Tutti i diritti riservati.",
     },
   },
 

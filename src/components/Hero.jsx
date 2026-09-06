@@ -2,6 +2,7 @@ import React from "react";
 import "../styles/hero.css";
 import { useI18n } from "../i18n";
 import FacilityMark from "./FacilityMark";
+import ScienceSignature from "./ScienceSignature";
 
 export default function Hero() {
   const { t } = useI18n();
@@ -11,6 +12,7 @@ export default function Hero() {
       <div className="hero-overlay" aria-hidden="true" />
       <div className="hero-grid" aria-hidden="true" />
       <FacilityMark variant="hero" />
+      <ScienceSignature variant="hero" />
 
       <div className="hero-inner">
         <div className="hero-content">
@@ -48,7 +50,7 @@ export default function Hero() {
 
         <aside className="hero-specimen" aria-label="Umbrella product specimen">
           <div className="hero-specimen-head">
-            <span>SPECIMEN / U-01</span>
+            <span>DNA SERIES / U-01</span>
             <span className="hero-specimen-status">CONTROLLED</span>
           </div>
 

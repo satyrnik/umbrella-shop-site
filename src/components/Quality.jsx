@@ -2,6 +2,7 @@ import React from "react";
 import "../styles/quality.css";
 import { useI18n } from "../i18n";
 import FacilityMark from "./FacilityMark";
+import ScienceSignature from "./ScienceSignature";
 
 export default function Quality() {
   const { t } = useI18n();
@@ -9,6 +10,7 @@ export default function Quality() {
   return (
     <section className="quality" id="quality">
       <FacilityMark variant="quality" />
+      <ScienceSignature variant="quality" />
       <div className="quality-inner">
         <div className="quality-left">
           <div className="section-index">03 / QUALITY CONTROL</div>

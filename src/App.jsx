@@ -193,21 +193,21 @@ function AppInner() {
           <a
             href="#hero"
             className="logo"
-            aria-label="Umbrella Shop"
+            aria-label="Umbrella Pharmaceuticals"
             onClick={handleNavClick}
           >
             <img
               src="/umbrella-logo.png"
-              alt="Umbrella logo"
+              alt="Umbrella Pharmaceuticals logo"
               className="logo-img"
               width="64"
               height="64"
             />
             <span className="logo-copy">
               <span className="logo-title">
-                <span className="logo-red">UMBRELLA</span>&nbsp;SHOP
+                <span className="logo-red">UMBRELLA</span>
               </span>
-              <span className="logo-meta">Research facility / UA-01</span>
+              <span className="logo-meta">Pharmaceuticals</span>
             </span>
           </a>
 

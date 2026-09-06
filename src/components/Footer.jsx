@@ -16,7 +16,7 @@ export default function Footer() {
         <div className="footer-brand">
           <img
             src="/umbrella-logo.png"
-            alt="Umbrella Logo"
+            alt="Umbrella Pharmaceuticals logo"
             className="footer-logo"
             width="58"
             height="58"
@@ -24,7 +24,8 @@ export default function Footer() {
 
           <div className="footer-brand-text">
             <div className="footer-title">
-              <span className="footer-title-red">UMBRELLA</span> SHOP
+              <span className="footer-title-red">UMBRELLA</span>
+              <span className="footer-pharma">PHARMACEUTICALS</span>
             </div>
             <p className="footer-slogan">{t("footer.slogan")}</p>
             <span className="footer-facility-id">FACILITY ID / UA-01</span>

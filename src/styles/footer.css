@@ -77,12 +77,24 @@
 }
 
 .footer-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
   margin: 4px 0 12px;
   color: #fff;
   font-family: var(--font-logo);
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.08em;
+}
+
+.footer-pharma {
+  color: rgba(27, 34, 39, 0.68);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
 }
 
 .footer-title-red {

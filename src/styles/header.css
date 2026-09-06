@@ -71,10 +71,10 @@
 .logo-title {
   color: #f8f9fa;
   font-family: var(--font-logo);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.12em;
 }
 
 .logo-red {
@@ -84,9 +84,9 @@
 .logo-meta {
   color: rgba(255, 255, 255, 0.46);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 9px;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
 }
 
@@ -451,10 +451,11 @@
 
 @media (max-width: 600px) {
   .logo-title {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .logo-meta {
     font-size: 8px;
+    letter-spacing: 0.16em;
   }
 }
