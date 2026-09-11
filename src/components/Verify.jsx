@@ -66,7 +66,15 @@ export default function Verify() {
             <label className="verify-label" htmlFor="product-authenticity-code">
               PRODUCT IDENTIFICATION CODE
             </label>
-            <div className="verify-input-shell">
+            <div
+              className={`verify-input-shell${
+                status === "ok"
+                  ? " verify-input-shell--ok"
+                  : status === "bad"
+                    ? " verify-input-shell--bad"
+                    : ""
+              }`}
+            >
               <span className="verify-input-prefix" aria-hidden="true">ID</span>
               <input
                 id="product-authenticity-code"
@@ -105,8 +113,17 @@ export default function Verify() {
                     : ""
               }`}
             >
-              <span>{status === "ok" ? "VERIFIED" : "NOT FOUND"}</span>
-              {message}
+              <span className="verify-result-icon" aria-hidden="true">
+                {status === "ok" ? "✓" : "!"}
+              </span>
+              <div className="verify-result-copy">
+                <strong>
+                  {status === "ok"
+                    ? t("verify.resultOkTitle")
+                    : t("verify.resultBadTitle")}
+                </strong>
+                <p>{message}</p>
+              </div>
             </div>
           )}
 

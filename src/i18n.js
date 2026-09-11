@@ -175,9 +175,10 @@ const translations = {
   placeholder: "Example: ABC123456",
   button: "Verify",
   hint: "The code is printed on the sticker / box of your Umbrella product.",
-  ok: "✅ Code confirmed. Original Umbrella product.",
-  bad:
-    "⚠️ Code not found in the database. Check the input or contact support.",
+  resultOkTitle: "Original product",
+  resultBadTitle: "Authenticity not confirmed",
+  ok: "The code is valid. This is a genuine Umbrella Pharmaceuticals product and is not counterfeit.",
+  bad: "This code was not found in our database. Check the characters and try again.",
 },
 
 
@@ -353,8 +354,10 @@ const translations = {
   placeholder: "Например: ABC123456",
   button: "Проверить",
   hint: "Код указан на коробке вашего продукта.",
-  ok: "Код подтверждён. Оригинальный продукт.",
-  bad: "Код не найден. Проверьте правильность.",
+  resultOkTitle: "Оригинальный продукт",
+  resultBadTitle: "Подлинность не подтверждена",
+  ok: "Код действителен. Приобретённый продукт является подлинной продукцией Umbrella Pharmaceuticals и не является подделкой.",
+  bad: "Такой код не найден в нашей базе. Проверьте правильность введённых символов и попробуйте снова.",
 },
 
 
@@ -529,8 +532,10 @@ const translations = {
   placeholder: "Zum Beispiel: ABC123456",
   button: "Prüfen",
   hint: "Der Code steht auf der Verpackung.",
-  ok: "Code bestätigt. Originalprodukt.",
-  bad: "Code nicht gefunden. Bitte überprüfen.",
+  resultOkTitle: "Originalprodukt",
+  resultBadTitle: "Echtheit nicht bestätigt",
+  ok: "Der Code ist gültig. Dies ist ein echtes Produkt von Umbrella Pharmaceuticals und keine Fälschung.",
+  bad: "Dieser Code wurde in unserer Datenbank nicht gefunden. Prüfen Sie die Zeichen und versuchen Sie es erneut.",
 },
 
 
@@ -711,8 +716,10 @@ const translations = {
   placeholder: "Ejemplo: ABC123456",
   button: "Verificar",
   hint: "El código está impreso en la caja.",
-  ok: "Código confirmado. Producto original.",
-  bad: "Código no encontrado. Revise nuevamente.",
+  resultOkTitle: "Producto original",
+  resultBadTitle: "Autenticidad no confirmada",
+  ok: "El código es válido. Este es un producto auténtico de Umbrella Pharmaceuticals y no es una falsificación.",
+  bad: "Este código no figura en nuestra base de datos. Revise los caracteres e inténtelo de nuevo.",
 },
 
 
@@ -890,8 +897,10 @@ const translations = {
   placeholder: "Exemple : ABC123456",
   button: "Vérifier",
   hint: "Le code est imprimé sur la boîte.",
-  ok: "Code confirmé. Produit original.",
-  bad: "Code introuvable. Vérifiez à nouveau.",
+  resultOkTitle: "Produit original",
+  resultBadTitle: "Authenticité non confirmée",
+  ok: "Le code est valide. Il s’agit d’un produit Umbrella Pharmaceuticals authentique et non d’une contrefaçon.",
+  bad: "Ce code est introuvable dans notre base. Vérifiez les caractères et réessayez.",
 },
 
 
@@ -1072,8 +1081,10 @@ const translations = {
   placeholder: "Esempio: ABC123456",
   button: "Verifica",
   hint: "Il codice è stampato sulla confezione.",
-  ok: "Codice confermato. Prodotto originale.",
-  bad: "Codice non trovato. Controlla di nuovo.",
+  resultOkTitle: "Prodotto originale",
+  resultBadTitle: "Autenticità non confermata",
+  ok: "Il codice è valido. Questo è un prodotto Umbrella Pharmaceuticals autentico e non contraffatto.",
+  bad: "Questo codice non è presente nel nostro database. Controlla i caratteri e riprova.",
 },
 
 
