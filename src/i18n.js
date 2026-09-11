@@ -172,7 +172,7 @@ const translations = {
   title: "Product authenticity check",
   subtitle:
     "Enter the code from the box to confirm that your Umbrella product is original.",
-  placeholder: "Example: ABC123456",
+  placeholder: "Example: ABC741852",
   button: "Verify",
   hint: "The code is printed on the sticker / box of your Umbrella product.",
   ok: "✅ Code confirmed. Original Umbrella product.",
@@ -350,7 +350,7 @@ const translations = {
     verify: {
   title: "Проверка подлинности продукта",
   subtitle: "Введите код с коробки для подтверждения оригинальности.",
-  placeholder: "Например: ABC123456",
+  placeholder: "Например: ABC741852",
   button: "Проверить",
   hint: "Код указан на коробке вашего продукта.",
   ok: "Код подтверждён. Оригинальный продукт.",
@@ -526,7 +526,7 @@ const translations = {
     verify: {
   title: "Produkt-Authentizitätsprüfung",
   subtitle: "Geben Sie den Code von der Box ein, um die Echtheit zu bestätigen.",
-  placeholder: "Zum Beispiel: ABC123456",
+  placeholder: "Zum Beispiel: ABC741852",
   button: "Prüfen",
   hint: "Der Code steht auf der Verpackung.",
   ok: "Code bestätigt. Originalprodukt.",
@@ -708,7 +708,7 @@ const translations = {
     verify: {
   title: "Verificación de autenticidad del producto",
   subtitle: "Ingrese el código de la caja para confirmar originalidad.",
-  placeholder: "Ejemplo: ABC123456",
+  placeholder: "Ejemplo: ABC741852",
   button: "Verificar",
   hint: "El código está impreso en la caja.",
   ok: "Código confirmado. Producto original.",
@@ -887,7 +887,7 @@ const translations = {
     verify: {
   title: "Vérification d’authenticité",
   subtitle: "Entrez le code de la boîte pour confirmer l’originalité.",
-  placeholder: "Exemple : ABC123456",
+  placeholder: "Exemple : ABC741852",
   button: "Vérifier",
   hint: "Le code est imprimé sur la boîte.",
   ok: "Code confirmé. Produit original.",
@@ -1069,7 +1069,7 @@ const translations = {
      verify: {
   title: "Verifica autenticità prodotto",
   subtitle: "Inserisci il codice dalla scatola per confermare l’originalità.",
-  placeholder: "Esempio: ABC123456",
+  placeholder: "Esempio: ABC741852",
   button: "Verifica",
   hint: "Il codice è stampato sulla confezione.",
   ok: "Codice confermato. Prodotto originale.",
