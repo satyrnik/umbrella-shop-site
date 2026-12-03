@@ -623,3 +623,29 @@
     padding: 22px 18px;
   }
 }
+
+/* Consistent product dossiers and uncropped square photography */
+.products-photo-card {
+  aspect-ratio: 1 / 1;
+}
+
+.products-photo {
+  object-fit: contain;
+}
+
+@media (min-width: 901px) {
+  .products-row,
+  .products-row--reverse {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .products-photo-col,
+  .products-text-col {
+    min-width: 0;
+  }
+
+  .products-text-col {
+    height: 100%;
+  }
+}

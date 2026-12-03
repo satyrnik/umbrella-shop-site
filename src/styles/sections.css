@@ -4,13 +4,20 @@ main {
   padding-top: 0;
 }
 
-#hero,
+#hero {
+  scroll-margin-top: 0;
+}
+
 #products,
 #quality,
 #certificates,
-#verify,
-#about {
+#verify {
+  min-height: calc(100svh - var(--header-h));
   scroll-margin-top: var(--header-h);
+}
+
+#about {
+  scroll-margin-top: calc(var(--header-h) + 8px);
 }
 
 .section-anim {

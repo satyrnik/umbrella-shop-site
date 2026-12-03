@@ -2,11 +2,7 @@ import React from "react";
 import "../styles/products.css";
 import { useI18n } from "../i18n";
 
-const DOSSIER_META = [
-  { protocol: "U-01", division: "RECOVERY", status: "QC RELEASED" },
-  { protocol: "U-02", division: "PEPTIDE LAB", status: "CONTROLLED" },
-  { protocol: "U-03", division: "METABOLIC", status: "QC RELEASED" },
-];
+const PRODUCT_PROTOCOLS = ["U-01", "U-02", "U-03"];
 
 export default function Products() {
   const { t } = useI18n();
@@ -17,9 +13,9 @@ export default function Products() {
       label: t("products.sets.set1.label"),
       name: t("products.sets.set1.name"),
       subtitle: t("products.sets.set1.subtitle"),
-      image: "/img/products/umbrella-set-1.jpg",
-      imageWidth: 1228,
-      imageHeight: 1280,
+      image: "/img/products/preview-product-2.webp",
+      imageWidth: 1254,
+      imageHeight: 1254,
       description: t("products.sets.set1.description"),
       bullets: t("products.sets.set1.bullets"),
     },
@@ -28,9 +24,9 @@ export default function Products() {
       label: t("products.sets.set2.label"),
       name: t("products.sets.set2.name"),
       subtitle: t("products.sets.set2.subtitle"),
-      image: "/img/products/umbrella-set-2.jpg",
-      imageWidth: 960,
-      imageHeight: 1280,
+      image: "/img/products/preview-product-3.webp",
+      imageWidth: 1254,
+      imageHeight: 1254,
       description: t("products.sets.set2.description"),
       bullets: t("products.sets.set2.bullets"),
     },
@@ -39,9 +35,9 @@ export default function Products() {
       label: t("products.sets.set3.label"),
       name: t("products.sets.set3.name"),
       subtitle: t("products.sets.set3.subtitle"),
-      image: "/img/products/umbrella-set-3.jpg",
-      imageWidth: 960,
-      imageHeight: 1280,
+      image: "/img/products/preview-hero.webp",
+      imageWidth: 1254,
+      imageHeight: 1254,
       description: t("products.sets.set3.description"),
       bullets: t("products.sets.set3.bullets"),
     },
@@ -51,7 +47,7 @@ export default function Products() {
     <section id="products" className="products section-anim">
       <div className="products-sector-rail" aria-hidden="true">
         <span>SECTOR 02</span>
-        <span>RESEARCH COMPOUNDS</span>
+        <span>PACKAGING DETAILS</span>
       </div>
 
       <div className="products-inner">
@@ -64,7 +60,8 @@ export default function Products() {
 
         <div className="products-list">
           {productBlocks.map((block, index) => {
-            const meta = DOSSIER_META[index];
+            const protocol = PRODUCT_PROTOCOLS[index];
+            const meta = t(`products.sets.${block.id}.meta`);
 
             return (
               <article
@@ -74,7 +71,7 @@ export default function Products() {
                 <div className="products-photo-col">
                   <div className="products-photo-card">
                     <div className="products-photo-head">
-                      <span>{meta.protocol}</span>
+                      <span>{protocol}</span>
                       <span className="products-photo-badge">{block.label}</span>
                     </div>
                     <img
@@ -95,7 +92,7 @@ export default function Products() {
 
                 <div className="products-text-col">
                   <div className="product-dossier-head">
-                    <span>PROTOCOL {meta.protocol}</span>
+                    <span>VIEW {protocol}</span>
                     <span className="product-status"><i aria-hidden="true" />{meta.status}</span>
                   </div>
 
@@ -103,8 +100,8 @@ export default function Products() {
                   <p className="product-subtitle">{block.subtitle}</p>
 
                   <div className="product-meta-grid" aria-label="Product dossier metadata">
-                    <span><small>DIVISION</small>{meta.division}</span>
-                    <span><small>TRACE</small>BATCH ID</span>
+                    <span><small>{t("products.meta.view")}</small>{meta.view}</span>
+                    <span><small>{t("products.meta.focus")}</small>{meta.focus}</span>
                   </div>
 
                   <p className="product-description">{block.description}</p>

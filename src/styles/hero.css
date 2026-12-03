@@ -99,13 +99,7 @@
 }
 
 .hero-red::after {
-  content: "";
-  position: absolute;
-  right: 1px;
-  bottom: -2px;
-  left: 1px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent-bright), transparent);
+  content: none;
 }
 
 .hero-text {
@@ -572,5 +566,50 @@
 
   .hero-specimen-visual {
     height: clamp(300px, 44vh, 340px);
+  }
+}
+
+/* Final composition refinements */
+@media (min-width: 901px) {
+  .hero-overlay {
+    background:
+      radial-gradient(circle at 84% 46%, rgba(210, 13, 27, 0.1), transparent 30%),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.92) 34%, rgba(255, 255, 255, 0.48) 62%, rgba(255, 255, 255, 0.08) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(238, 241, 243, 0.34));
+  }
+
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.08fr) minmax(390px, 0.92fr);
+    gap: clamp(32px, 5vw, 70px);
+  }
+
+  .hero-specimen {
+    width: min(100%, 480px);
+  }
+
+  .hero-specimen-visual {
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.18fr) minmax(330px, 0.82fr);
+  }
+
+  .hero-specimen {
+    width: min(100%, 420px);
+  }
+}
+
+@media (min-width: 901px) and (max-height: 840px) {
+  .hero-specimen {
+    width: min(100%, 440px);
+  }
+
+  .hero-specimen-visual {
+    height: auto;
+    aspect-ratio: 1 / 1;
   }
 }

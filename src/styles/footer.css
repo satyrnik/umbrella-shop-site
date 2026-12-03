@@ -169,6 +169,12 @@
   color: #fff;
 }
 
+.footer-social-pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
 .icon {
   display: grid;
   place-items: center;

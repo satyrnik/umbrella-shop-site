@@ -13,14 +13,14 @@ export default function Quality() {
       <ScienceSignature variant="quality" />
       <div className="quality-inner">
         <div className="quality-left">
-          <div className="section-index">03 / QUALITY CONTROL</div>
+          <div className="section-index">03 / PRODUCT INFORMATION</div>
           <span className="quality-kicker">{t("quality.kicker")}</span>
           <h2 className="quality-title">{t("quality.title")}</h2>
           <p className="quality-subtitle">{t("quality.subtitle")}</p>
 
           <div className="quality-badges">
             <div className="quality-badge">
-              <span className="quality-badge-value">99<sup>%+</sup></span>
+              <span className="quality-badge-value">ID</span>
               <span>
                 <b>{t("quality.badge1.label")}</b>
                 <small>{t("quality.badge1.sub")}</small>
@@ -28,7 +28,7 @@ export default function Quality() {
             </div>
 
             <div className="quality-badge">
-              <span className="quality-badge-value">04</span>
+              <span className="quality-badge-value">03</span>
               <span>
                 <b>{t("quality.badge2.label")}</b>
                 <small>{t("quality.badge2.sub")}</small>
@@ -39,12 +39,12 @@ export default function Quality() {
 
         <div className="quality-console">
           <div className="quality-console-head">
-            <span>QC WORKFLOW / LIVE</span>
-            <span className="quality-console-status"><i aria-hidden="true" /> SYSTEM NOMINAL</span>
+            <span>INFORMATION FLOW / PREVIEW</span>
+            <span className="quality-console-status"><i aria-hidden="true" /> VISUAL GUIDE</span>
           </div>
 
-          <div className="quality-pipeline" aria-label="Quality control process">
-            {["SYNTHESIS", "PURIFICATION", "FILLING", "RELEASE"].map((step, index) => (
+          <div className="quality-pipeline" aria-label="Product information flow">
+            {t("quality.steps").map((step, index) => (
               <div className="quality-step" key={step}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <b>{step}</b>
@@ -54,19 +54,19 @@ export default function Quality() {
 
           <div className="quality-cards">
             <article className="quality-card">
-              <span className="quality-card-code">QC / 01</span>
+              <span className="quality-card-code">INFO / 01</span>
               <h3 className="quality-card-title">{t("quality.card1.title")}</h3>
               <p className="quality-card-text">{t("quality.card1.text")}</p>
             </article>
 
             <article className="quality-card">
-              <span className="quality-card-code">QC / 02</span>
+              <span className="quality-card-code">INFO / 02</span>
               <h3 className="quality-card-title">{t("quality.card2.title")}</h3>
               <p className="quality-card-text">{t("quality.card2.text")}</p>
             </article>
 
             <article className="quality-card quality-card--wide">
-              <span className="quality-card-code">QC / 03 — TRACE SYSTEM</span>
+              <span className="quality-card-code">INFO / 03 — CODE GUIDE</span>
               <h3 className="quality-card-title">{t("quality.card3.title")}</h3>
               <p className="quality-card-text">{t("quality.card3.text")}</p>
               <ul className="quality-list">
@@ -76,6 +76,7 @@ export default function Quality() {
               </ul>
             </article>
           </div>
+          <p className="quality-visual-note">CONCEPT VISUAL / NOT A DOCUMENTARY PRODUCTION PHOTO</p>
         </div>
       </div>
     </section>

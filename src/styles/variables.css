@@ -7,11 +7,12 @@
   --panel: rgba(252, 253, 253, 0.92);
   --paper: #ffffff;
   --text: #20262b;
-  --text-muted: #66717a;
+  --text-muted: #56616a;
   --line: rgba(24, 31, 36, 0.16);
   --line-red: rgba(210, 13, 27, 0.38);
   --header-h: 76px;
   --content-w: 1240px;
+  --section-space: clamp(88px, 7vw, 118px);
   --font-ui: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-logo: "Orbitron", "Russo One", sans-serif;

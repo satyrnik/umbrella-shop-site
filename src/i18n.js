@@ -36,98 +36,105 @@ const translations = {
       titleMain: "Laboratory-grade ",
       titleTail: " protocols for elite performance and recovery",
       text:
-        "Closed pharmaceutical R&D, peptide and hormone protocols built to Umbrella Labs quality standards. Only verified compounds, strict batch control, and full documentation for every vial.",
+        "A clear presentation of Umbrella Pharmaceuticals packaging, identification details and the product-code verification interface.",
       ctaPrimary: "View products",
       ctaSecondary: "Contacts",
       note:
-        "For research use only. Not intended as a medicinal product. Available exclusively to qualified professionals.",
+        "Products for supporting health and well-being. Consult a qualified professional before use.",
     },
 
     products: {
       tag: "Products",
-      title: "Umbrella Pharmaceuticals - Research Compounds",
+      title: "Umbrella Pharmaceuticals — Packaging Details",
       text:
-        "Umbrella Pharmaceuticals specializes in advanced peptide, hormone and metabolic research compounds.",
+        "Three consistent views show the front, code location and protective opening detail of the current packaging concept.",
+
+      meta: { view: "View", focus: "Focus" },
 
       sets: {
         set1: {
-          label: "Flagship line",
-          name: "Umbrella Core Stack",
-          subtitle: "BPC-157 • NAD+ • HGH Fragment",
+          label: "Front view",
+          name: "Front packaging overview",
+          subtitle: "Brand, label and vial presentation",
           description:
-            "The core Umbrella stack designed for recovery and structural protection.",
+            "The front view presents the visual identity of the box and the accompanying vial without changing their proportions.",
+          meta: { status: "VISUAL REFERENCE", view: "FRONT", focus: "PACKAGING" },
           bullets: [
-            "Original Umbrella Pharmaceuticals production",
-            "Every batch is tested for purity",
-            "Solid base for long-term recovery",
+            "Umbrella Pharmaceuticals brand mark and DNA graphic",
+            "Front label and vial presentation shown together",
+            "Website and QR placement visible on the package",
           ],
         },
 
         set2: {
-          label: "Peptide lab",
-          name: "Advanced Peptide Series",
-          subtitle: "Elite peptide and hormone formulations",
+          label: "Code location",
+          name: "Authenticity code placement",
+          subtitle: "Rear panel and scratch-off field",
           description:
-            "Advanced peptide research line for athletes and performance clients.",
+            "The rear view shows where the individual verification code is placed on the box.",
+          meta: { status: "CODE GUIDE", view: "REAR", focus: "AUTHENTICITY" },
           bullets: [
-            "Clean pharma-grade ingredients",
-            "Predictable results in protocols",
-            "Designed for professionals",
+            "Scratch-off field is located on the rear panel",
+            "Each box should carry its own individual code",
+            "Enter that code in the Verify section",
           ],
         },
 
         set3: {
-          label: "Metabolic control",
-          name: "Weight & Energy Protocols",
-          subtitle: "Semaglutide • Terzepatide",
+          label: "Opening detail",
+          name: "Protective opening system",
+          subtitle: "Opened box and tear-strip detail",
           description:
-            "Targeted metabolic solutions for appetite control and sustainable energy.",
+            "The open-package view highlights the lid and the visible protective tear strip.",
+          meta: { status: "OPEN VIEW", view: "OPEN", focus: "TEAR STRIP" },
           bullets: [
-            "Modern metabolic compounds",
-            "Energy without stimulants",
-            "Built around real protocols",
+            "Top lid is shown in the open position",
+            "Perforated tear strip is visible beside the box",
+            "Vial is presented next to the opened package",
           ],
         },
       },
     },
 
     quality: {
-      kicker: "Quality & Safety",
-      title: "Laboratory-grade quality with red-line control",
+      kicker: "Information & identification",
+      title: "A clear product-information system",
       subtitle:
-        "Each vial is produced under strict laboratory conditions, with every batch passing advanced testing before release.",
+        "This section explains the visible packaging and verification touchpoints. Production claims require supporting documentation and are not presented here.",
+
+      steps: ["Package", "Label", "Code", "Verify"],
 
       badge1: {
-        label: "99%+ purity",
-        sub: "HPLC verified",
+        label: "Identification",
+        sub: "Visible product fields",
       },
 
       badge2: {
-        label: "Multi-step QC",
-        sub: "Every lot checked",
+        label: "Reference views",
+        sub: "Front, rear and open",
       },
 
       card1: {
-        title: "Sterile environment",
+        title: "Packaging presentation",
         text:
-          "Vials are filled and sealed in a controlled clean-room environment with aseptic procedures.",
+          "The front view shows the box, branding and vial as a single visual reference.",
       },
 
       card2: {
-        title: "99%+ purity",
+        title: "Code location",
         text:
-          "Each batch is screened using HPLC and MS to confirm maximum peptide purity and identity.",
+          "The rear panel marks the scratch-off area where an individual verification code is expected.",
       },
 
       card3: {
-        title: "Red-line holographic tracking",
+        title: "Verification interface",
         text:
-          "Every vial is linked to an internal batch ID, enabling precise tracking across production, testing and release.",
+          "The website can validate a code only after an authorised verification service is connected.",
 
         bullets: [
-          "Unique batch identifier",
-          "Timestamped production stages",
-          "Archived lab reports per lot",
+          "Individual code input",
+          "Separate example-code warning",
+          "No authenticity claim without a live data source",
         ],
       },
     },
@@ -172,18 +179,30 @@ const translations = {
   title: "Product authenticity check",
   subtitle:
     "Enter the code from the box to confirm that your Umbrella product is original.",
-  placeholder: "Example: ABC123456",
+  placeholder: "Example: ABC741852",
   button: "Verify",
+  checking: "Checking…",
   hint: "The code is printed on the sticker / box of your Umbrella product.",
   resultOkTitle: "Original product",
   resultBadTitle: "Authenticity not confirmed",
+  resultSampleTitle: "Example code",
+  resultInfoTitle: "Verification service unavailable",
+  resultServerTitle: "Verification error",
   ok: "The code is valid. This is a genuine Umbrella Pharmaceuticals product and is not counterfeit.",
   bad: "This code was not found in our database. Check the characters and try again.",
+  sample: "This is the example code shown on the website. Enter the individual code printed on your own product box.",
+  empty: "Enter the individual code printed on your product box.",
+  invalid: "The code format is not recognised. Check the characters and try again.",
+  unknown: "The verification service did not find this code. Check the characters or contact the seller.",
+  unavailable: "A live product-code database is not connected yet, so authenticity cannot be confirmed online.",
+  error: "The verification service is temporarily unavailable. No authenticity result has been issued.",
 },
 
 
     footer: {
       slogan: "Pharmaceutical-grade performance compounds & research solutions.",
+      pending: "Contact details will be added after confirmation.",
+      pendingShort: "pending",
 
       contacts: {
         title: "Contacts",
@@ -215,98 +234,105 @@ const translations = {
       titleTail:
         " лабораторного уровня для достижения наилучших результатов и восстановления",
       text:
-        "Закрытые фармацевтические исследования и разработки, протоколы пептидов и гормонов, разработанные в соответствии со стандартами качества Umbrella Labs. Только проверенные соединения, строгий контроль партий и полная документация для каждого флакона.",
+        "Наглядная презентация упаковки Umbrella Pharmaceuticals, элементов идентификации и интерфейса проверки кода продукта.",
       ctaPrimary: "Смотреть продукты",
       ctaSecondary: "Контакты",
       note:
-        "Только для исследовательских целей. Не предназначено для использования в качестве лекарственного средства. Доступно исключительно квалифицированным специалистам.",
+        "Продукция для поддержки здоровья и улучшения самочувствия. Перед применением проконсультируйтесь с квалифицированным специалистом.",
     },
 
     products: {
       tag: "Продукты",
-      title: "Umbrella Pharmaceuticals – Исследовательские соединения",
+      title: "Umbrella Pharmaceuticals — Детали упаковки",
       text:
-        "Umbrella Pharmaceuticals специализируется на пептидных, гормональных и метаболических исследовательских соединениях.",
+        "Три последовательных ракурса показывают лицевую сторону, расположение кода и защитную отрывную ленту текущего концепта упаковки.",
+
+      meta: { view: "Ракурс", focus: "Акцент" },
 
       sets: {
         set1: {
-          label: "Флагманская серия",
-          name: "Umbrella Core Stack",
-          subtitle: "BPC-157 • NAD+ • HGH Fragment",
+          label: "Лицевая сторона",
+          name: "Обзор лицевой стороны упаковки",
+          subtitle: "Бренд, маркировка и презентация флакона",
           description:
-            "Базовый набор Umbrella Pharmaceuticals – проверенные схемы для восстановления, продуктивности и структурной поддержки после высоких нагрузок.",
+            "Фронтальный ракурс показывает визуальную систему коробки и расположенный рядом флакон без изменения их пропорций.",
+          meta: { status: "ВИЗУАЛЬНЫЙ ОРИЕНТИР", view: "СПЕРЕДИ", focus: "УПАКОВКА" },
           bullets: [
-            "Оригинальное производство Umbrella Pharmaceuticals",
-            "Каждая серия проходит тестирование на чистоту, стерильность и точность дозировки",
-            "Твёрдая основа для долгосрочных циклов и восстановительных программ",
+            "Фирменный знак Umbrella Pharmaceuticals и графика ДНК",
+            "Лицевая маркировка и флакон показаны вместе",
+            "На упаковке видны расположение сайта и QR-кода",
           ],
         },
 
         set2: {
-          label: "Лаборатория пептидов и гормонов",
-          name: "Advanced Peptide Series",
-          subtitle: "Пептидные и гормональные формулы премиум-класса",
+          label: "Расположение кода",
+          name: "Поле проверки подлинности",
+          subtitle: "Задняя панель и защитное поле кода",
           description:
-            "Расширенная пептидная и гормональная линейка для максимальной эффективности исследовательских протоколов. Всё необходимое для восстановления, роста и композиции тела.",
+            "Задний ракурс показывает, где на коробке расположен индивидуальный проверочный код.",
+          meta: { status: "ПОДСКАЗКА ПО КОДУ", view: "СЗАДИ", focus: "ПОДЛИННОСТЬ" },
           bullets: [
-            "Чистые активные вещества фарм-качества",
-            "Стабильные и прогнозируемые результаты при структурных протоколах",
-            "Разработано для атлетов и клиентов высокой производительности",
+            "Защитное поле расположено на задней панели",
+            "На каждой коробке должен быть индивидуальный код",
+            "Код вводится в разделе «Проверка»",
           ],
         },
 
         set3: {
-          label: "Метаболический контроль",
-          name: "Weight & Energy Protocols",
-          subtitle: "Semaglutide, Terzepatide и метаболическая поддержка",
+          label: "Деталь открытия",
+          name: "Защитная система открытия",
+          subtitle: "Открытая коробка и отрывная лента",
           description:
-            "Таргетированные метаболические решения для контроля аппетита, массы тела и устойчивой энергии. Для тех, кто контролирует каждую переменную.",
+            "Ракурс открытой упаковки показывает крышку и видимую защитную отрывную ленту.",
+          meta: { status: "ОТКРЫТЫЙ ВИД", view: "ОТКРЫТО", focus: "ОТРЫВНАЯ ЛЕНТА" },
           bullets: [
-            "Современные соединения для контроля аппетита и веса",
-            "Энергетическая поддержка без агрессивных стимуляторов",
-            "Построено на реальных протоколах и лабораторной дисциплине",
+            "Верхняя крышка показана в открытом положении",
+            "Перфорированная лента видна рядом с коробкой",
+            "Флакон представлен рядом с открытой упаковкой",
           ],
         },
       },
     },
 
     quality: {
-      kicker: "Качество и безопасность",
-      title: "Лабораторное качество с красной линией контроля",
+      kicker: "Информация и идентификация",
+      title: "Понятная система информации о продукте",
       subtitle:
-        "Каждый флакон производится в строгих лабораторных условиях, каждая партия проходит расширенное тестирование перед выпуском.",
+        "Раздел объясняет видимые элементы упаковки и проверки. Производственные заявления без подтверждающих документов здесь не приводятся.",
+
+      steps: ["Упаковка", "Маркировка", "Код", "Проверка"],
 
       badge1: {
-        label: "99%+ чистоты",
-        sub: "Подтверждено HPLC",
+        label: "Идентификация",
+        sub: "Видимые поля продукта",
       },
 
       badge2: {
-        label: "Многоступенчатый QC",
-        sub: "Каждая партия проверяется",
+        label: "Три ракурса",
+        sub: "Спереди, сзади и открыто",
       },
 
       card1: {
-        title: "Стерильная среда",
+        title: "Презентация упаковки",
         text:
-          "Флаконы заполняются и герметизируются в контролируемой чистой зоне с асептическими процедурами.",
+          "Лицевой ракурс показывает коробку, фирменную графику и флакон как единый визуальный ориентир.",
       },
 
       card2: {
-        title: "99%+ чистоты",
+        title: "Расположение кода",
         text:
-          "Каждая партия проверяется с помощью HPLC и MS для подтверждения чистоты и идентичности.",
+          "На задней панели выделено защитное поле, где должен находиться индивидуальный код проверки.",
       },
 
       card3: {
-        title: "Голографический красный контроль",
+        title: "Интерфейс проверки",
         text:
-          "Каждый флакон связан с внутренним идентификатором партии для точного отслеживания этапов производства, тестирования и выпуска.",
+          "Сайт сможет подтверждать код только после подключения авторизованного сервиса проверки.",
 
         bullets: [
-          "Уникальный ID партии",
-          "Таймкоды этапов производства",
-          "Архив лабораторных отчётов",
+          "Ввод индивидуального кода",
+          "Отдельное предупреждение для кода-примера",
+          "Без источника данных подлинность не подтверждается",
         ],
       },
     },
@@ -351,18 +377,30 @@ const translations = {
     verify: {
   title: "Проверка подлинности продукта",
   subtitle: "Введите код с коробки для подтверждения оригинальности.",
-  placeholder: "Например: ABC123456",
+  placeholder: "Например: ABC741852",
   button: "Проверить",
+  checking: "Проверяем…",
   hint: "Код указан на коробке вашего продукта.",
   resultOkTitle: "Оригинальный продукт",
   resultBadTitle: "Подлинность не подтверждена",
+  resultSampleTitle: "Это код из примера",
+  resultInfoTitle: "Сервис проверки недоступен",
+  resultServerTitle: "Ошибка проверки",
   ok: "Код действителен. Приобретённый продукт является подлинной продукцией Umbrella Pharmaceuticals и не является подделкой.",
   bad: "Такой код не найден в нашей базе. Проверьте правильность введённых символов и попробуйте снова.",
+  sample: "Этот код показан на сайте только как пример. Введите индивидуальный код, указанный на вашей коробке продукта.",
+  empty: "Введите индивидуальный код, напечатанный на вашей коробке продукта.",
+  invalid: "Формат кода не распознан. Проверьте символы и попробуйте снова.",
+  unknown: "Сервис проверки не нашёл этот код. Проверьте символы или свяжитесь с продавцом.",
+  unavailable: "База кодов пока не подключена, поэтому подтвердить подлинность онлайн сейчас невозможно.",
+  error: "Сервис проверки временно недоступен. Результат о подлинности не выдавался.",
 },
 
 
     footer: {
       slogan: "Фармацевтические решения для продуктивности и исследований.",
+      pending: "Контактные данные будут добавлены после подтверждения.",
+      pendingShort: "ожидается",
 
       contacts: {
         title: "Контакты",
@@ -393,98 +431,105 @@ const translations = {
       titleMain: "Laborqualität ",
       titleTail: " für Protokolle zu Performance und Regeneration",
       text:
-        "Geschlossene pharmazeutische F&E, Peptid- und Hormonprotokolle nach Umbrella-Labs-Standards. Nur verifizierte Wirkstoffe, strenge Chargenkontrolle und vollständige Dokumentation für jedes Vial.",
+        "Eine klare Präsentation der Umbrella-Pharmaceuticals-Verpackung, der Kennzeichnungsdetails und der Oberfläche zur Codeprüfung.",
       ctaPrimary: "Produkte ansehen",
       ctaSecondary: "Kontakt",
       note:
-        "Nur für Forschungszwecke. Nicht als Arzneimittel vorgesehen. Ausschließlich für qualifizierte Fachleute verfügbar.",
+        "Produkte zur Unterstützung von Gesundheit und Wohlbefinden. Vor der Anwendung eine qualifizierte Fachkraft konsultieren.",
     },
 
     products: {
       tag: "Produkte",
-      title: "Umbrella Pharmaceuticals – Forschungspräparate",
+      title: "Umbrella Pharmaceuticals — Verpackungsdetails",
       text:
-        "Umbrella Pharmaceuticals ist auf fortgeschrittene Peptid-, Hormon- und metabolische Forschungspräparate spezialisiert.",
+        "Drei Ansichten zeigen Vorderseite, Codeposition und Schutz-Aufreißstreifen des aktuellen Verpackungskonzepts.",
+
+      meta: { view: "Ansicht", focus: "Fokus" },
 
       sets: {
         set1: {
-          label: "Flaggschiff-Linie",
-          name: "Umbrella Core Stack",
-          subtitle: "BPC-157 • NAD+ • HGH Fragment",
+          label: "Vorderseite",
+          name: "Verpackung von vorn",
+          subtitle: "Marke, Kennzeichnung und Vial-Präsentation",
           description:
-            "Der zentrale Umbrella-Stack, entwickelt für Regeneration und strukturellen Schutz nach hoher Belastung.",
+            "Die Vorderansicht zeigt die visuelle Identität der Box und das zugehörige Vial in ihren ursprünglichen Proportionen.",
+          meta: { status: "VISUELLE REFERENZ", view: "VORNE", focus: "VERPACKUNG" },
           bullets: [
-            "Originalproduktion von Umbrella Pharmaceuticals",
-            "Jede Charge wird auf Reinheit getestet",
-            "Starke Basis für langfristige Regeneration",
+            "Umbrella-Pharmaceuticals-Markenzeichen und DNA-Grafik",
+            "Frontetikett und Vial werden gemeinsam gezeigt",
+            "Website- und QR-Platzierung sind sichtbar",
           ],
         },
 
         set2: {
-          label: "Peptid-Labor",
-          name: "Advanced Peptide Series",
-          subtitle: "Premium Peptid- und Hormonformeln",
+          label: "Codeposition",
+          name: "Platzierung des Echtheitscodes",
+          subtitle: "Rückseite und Rubbelfeld",
           description:
-            "Erweiterte Peptid- und Hormonlinie für Athleten und High-Performance-Kunden.",
+            "Die Rückansicht zeigt, wo sich der individuelle Prüfcode auf der Box befindet.",
+          meta: { status: "CODE-HINWEIS", view: "HINTEN", focus: "ECHTHEIT" },
           bullets: [
-            "Reine Wirkstoffe in Pharmaqualität",
-            "Stabile, gut planbare Ergebnisse in Protokollen",
-            "Entwickelt für professionelle Anwender",
+            "Das Rubbelfeld befindet sich auf der Rückseite",
+            "Jede Box sollte einen individuellen Code tragen",
+            "Der Code wird im Bereich Prüfung eingegeben",
           ],
         },
 
         set3: {
-          label: "Metabolische Kontrolle",
-          name: "Weight & Energy Protocols",
-          subtitle: "Semaglutid • Terzepatid",
+          label: "Öffnungsdetail",
+          name: "Schutzsystem zum Öffnen",
+          subtitle: "Geöffnete Box und Aufreißstreifen",
           description:
-            "Gezielte metabolische Lösungen für Appetitkontrolle, Körpergewicht und nachhaltige Energie.",
+            "Die geöffnete Verpackung zeigt Deckel und sichtbaren Schutz-Aufreißstreifen.",
+          meta: { status: "OFFENE ANSICHT", view: "OFFEN", focus: "AUFREISSSTREIFEN" },
           bullets: [
-            "Moderne Wirkstoffe für Gewichts- und Appetitkontrolle",
-            "Energieunterstützung ohne aggressive Stimulanzien",
-            "Auf realen Protokollen und Labor-Disziplin aufgebaut",
+            "Der obere Deckel ist geöffnet dargestellt",
+            "Der perforierte Streifen liegt neben der Box",
+            "Das Vial steht neben der geöffneten Verpackung",
           ],
         },
       },
     },
 
     quality: {
-      kicker: "Qualität & Sicherheit",
-      title: "Laborqualität mit Red-Line-Kontrolle",
+      kicker: "Information & Kennzeichnung",
+      title: "Ein klares Produktinformationssystem",
       subtitle:
-        "Jedes Vial wird unter strengen Laborbedingungen produziert, jede Charge durchläuft vor Freigabe erweiterte Tests.",
+        "Dieser Bereich erklärt sichtbare Verpackungs- und Prüfpunkte. Produktionsaussagen ohne Belegdokumente werden hier nicht gemacht.",
+
+      steps: ["Verpackung", "Etikett", "Code", "Prüfung"],
 
       badge1: {
-        label: "99%+ Reinheit",
-        sub: "HPLC-bestätigt",
+        label: "Kennzeichnung",
+        sub: "Sichtbare Produktfelder",
       },
 
       badge2: {
-        label: "Mehrstufiges QC",
-        sub: "Jede Charge geprüft",
+        label: "Drei Ansichten",
+        sub: "Vorn, hinten und offen",
       },
 
       card1: {
-        title: "Sterile Umgebung",
+        title: "Verpackungspräsentation",
         text:
-          "Vials werden in einem kontrollierten Reinraum unter aseptischen Bedingungen befüllt und versiegelt.",
+          "Die Vorderansicht zeigt Box, Markenbild und Vial als gemeinsame visuelle Referenz.",
       },
 
       card2: {
-        title: "99%+ Reinheit",
+        title: "Codeposition",
         text:
-          "Jede Charge wird per HPLC und MS geprüft, um Reinheit und Identität zu bestätigen.",
+          "Auf der Rückseite ist das Rubbelfeld für den individuellen Prüfcode markiert.",
       },
 
       card3: {
-        title: "Rote holografische Nachverfolgung",
+        title: "Prüfoberfläche",
         text:
-          "Jedes Vial ist mit einer internen Chargen-ID verknüpft und kann durch Produktion, Testung und Freigabe exakt verfolgt werden.",
+          "Ein Code kann erst nach Anschluss eines autorisierten Prüfdienstes bestätigt werden.",
 
         bullets: [
-          "Eindeutige Chargenkennung",
-          "Zeitstempel für Produktionsstufen",
-          "Archivierte Laborberichte pro Charge",
+          "Eingabe eines individuellen Codes",
+          "Eigener Hinweis für den Beispielcode",
+          "Keine Echtheitsaussage ohne Live-Datenquelle",
         ],
       },
     },
@@ -529,13 +574,23 @@ const translations = {
     verify: {
   title: "Produkt-Authentizitätsprüfung",
   subtitle: "Geben Sie den Code von der Box ein, um die Echtheit zu bestätigen.",
-  placeholder: "Zum Beispiel: ABC123456",
+  placeholder: "Zum Beispiel: ABC741852",
   button: "Prüfen",
+  checking: "Prüfung…",
   hint: "Der Code steht auf der Verpackung.",
   resultOkTitle: "Originalprodukt",
   resultBadTitle: "Echtheit nicht bestätigt",
+  resultSampleTitle: "Beispielcode",
+  resultInfoTitle: "Prüfdienst nicht verfügbar",
+  resultServerTitle: "Prüffehler",
   ok: "Der Code ist gültig. Dies ist ein echtes Produkt von Umbrella Pharmaceuticals und keine Fälschung.",
   bad: "Dieser Code wurde in unserer Datenbank nicht gefunden. Prüfen Sie die Zeichen und versuchen Sie es erneut.",
+  sample: "Dies ist der auf der Website gezeigte Beispielcode. Geben Sie den individuellen Code von Ihrer eigenen Produktverpackung ein.",
+  empty: "Geben Sie den individuellen Code von Ihrer Produktverpackung ein.",
+  invalid: "Das Codeformat wurde nicht erkannt. Prüfen Sie die Zeichen und versuchen Sie es erneut.",
+  unknown: "Der Prüfdienst hat diesen Code nicht gefunden. Prüfen Sie die Zeichen oder kontaktieren Sie den Verkäufer.",
+  unavailable: "Eine Live-Codedatenbank ist noch nicht verbunden; die Echtheit kann online nicht bestätigt werden.",
+  error: "Der Prüfdienst ist vorübergehend nicht verfügbar. Es wurde kein Echtheitsergebnis ausgegeben.",
 },
 
 
@@ -543,6 +598,8 @@ const translations = {
     footer: {
       slogan:
         "Leistungspräparate und Forschungslösungen in pharmazeutischer Qualität.",
+      pending: "Kontaktdaten werden nach Bestätigung ergänzt.",
+      pendingShort: "ausstehend",
 
       contacts: {
         title: "Kontakt",
@@ -573,98 +630,105 @@ const translations = {
       titleMain: "Protocolos de nivel ",
       titleTail: " laboratorio para rendimiento y recuperación de élite",
       text:
-        "I+D farmacéutica cerrada con protocolos de péptidos y hormonas basados en los estándares de Umbrella Labs. Solo compuestos verificados, control estricto de lotes y documentación completa para cada vial.",
+        "Una presentación clara del envase de Umbrella Pharmaceuticals, sus detalles de identificación y la interfaz de verificación del código.",
       ctaPrimary: "Ver productos",
       ctaSecondary: "Contactos",
       note:
-        "Solo para uso de investigación. No destinado a uso como medicamento. Disponible exclusivamente para profesionales cualificados.",
+        "Productos para apoyar la salud y el bienestar. Consulte a un profesional cualificado antes de usarlos.",
     },
 
     products: {
       tag: "Productos",
-      title: "Umbrella Pharmaceuticals – Compuestos de investigación",
+      title: "Umbrella Pharmaceuticals — Detalles del envase",
       text:
-        "Umbrella Pharmaceuticals se especializa en compuestos de investigación avanzados de péptidos, hormonas y metabolismo.",
+        "Tres vistas muestran el frontal, la ubicación del código y la tira protectora del concepto actual de envase.",
+
+      meta: { view: "Vista", focus: "Enfoque" },
 
       sets: {
         set1: {
-          label: "Línea insignia",
-          name: "Umbrella Core Stack",
-          subtitle: "BPC-157 • NAD+ • Fragmento HGH",
+          label: "Vista frontal",
+          name: "Vista frontal del envase",
+          subtitle: "Marca, etiqueta y presentación del vial",
           description:
-            "El stack central de Umbrella, diseñado para la recuperación y la protección estructural tras cargas elevadas.",
+            "La vista frontal presenta la identidad visual de la caja y el vial manteniendo sus proporciones originales.",
+          meta: { status: "REFERENCIA VISUAL", view: "FRONTAL", focus: "ENVASE" },
           bullets: [
-            "Producción original de Umbrella Pharmaceuticals",
-            "Cada lote se analiza en pureza",
-            "Base sólida para programas de recuperación a largo plazo",
+            "Marca Umbrella Pharmaceuticals y gráfico de ADN",
+            "Etiqueta frontal y vial mostrados juntos",
+            "Se ven la web y la posición del código QR",
           ],
         },
 
         set2: {
-          label: "Laboratorio de péptidos",
-          name: "Advanced Peptide Series",
-          subtitle: "Fórmulas de péptidos y hormonas de élite",
+          label: "Ubicación del código",
+          name: "Posición del código de autenticidad",
+          subtitle: "Panel posterior y campo rascable",
           description:
-            "Línea avanzada de péptidos para atletas y clientes orientados al rendimiento.",
+            "La vista posterior muestra dónde se ubica el código individual de verificación.",
+          meta: { status: "GUÍA DEL CÓDIGO", view: "POSTERIOR", focus: "AUTENTICIDAD" },
           bullets: [
-            "Ingredientes de grado farmacéutico",
-            "Resultados previsibles en protocolos estructurados",
-            "Diseñado para uso profesional",
+            "El campo rascable está en el panel posterior",
+            "Cada caja debe llevar su propio código individual",
+            "El código se introduce en la sección Verificación",
           ],
         },
 
         set3: {
-          label: "Control metabólico",
-          name: "Weight & Energy Protocols",
-          subtitle: "Semaglutida • Terzepatida",
+          label: "Detalle de apertura",
+          name: "Sistema protector de apertura",
+          subtitle: "Caja abierta y tira de seguridad",
           description:
-            "Soluciones metabólicas dirigidas para el control del apetito, el peso y la energía sostenida.",
+            "La vista abierta destaca la tapa y la tira protectora visible.",
+          meta: { status: "VISTA ABIERTA", view: "ABIERTA", focus: "TIRA PROTECTORA" },
           bullets: [
-            "Compuestos modernos para el control del peso",
-            "Soporte energético sin estimulantes agresivos",
-            "Construido a partir de protocolos reales",
+            "La tapa superior se muestra abierta",
+            "La tira perforada aparece junto a la caja",
+            "El vial se presenta junto al envase abierto",
           ],
         },
       },
     },
 
     quality: {
-      kicker: "Calidad y seguridad",
-      title: "Calidad de laboratorio con control de línea roja",
+      kicker: "Información e identificación",
+      title: "Un sistema claro de información del producto",
       subtitle:
-        "Cada vial se produce en condiciones de laboratorio estrictas, y cada lote supera pruebas avanzadas antes de su liberación.",
+        "Esta sección explica los elementos visibles del envase y la verificación. No se presentan afirmaciones de producción sin documentos de respaldo.",
+
+      steps: ["Envase", "Etiqueta", "Código", "Verificar"],
 
       badge1: {
-        label: "99%+ pureza",
-        sub: "Verificado por HPLC",
+        label: "Identificación",
+        sub: "Campos visibles del producto",
       },
 
       badge2: {
-        label: "QC multietapa",
-        sub: "Cada lote revisado",
+        label: "Tres vistas",
+        sub: "Frontal, posterior y abierta",
       },
 
       card1: {
-        title: "Entorno estéril",
+        title: "Presentación del envase",
         text:
-          "Los viales se llenan y sellan en una sala limpia controlada con procedimientos asépticos.",
+          "La vista frontal muestra la caja, la marca y el vial como una referencia visual conjunta.",
       },
 
       card2: {
-        title: "99%+ pureza",
+        title: "Ubicación del código",
         text:
-          "Cada lote se analiza mediante HPLC y MS para confirmar la pureza máxima y la identidad del péptido.",
+          "El panel posterior marca el campo rascable destinado al código individual.",
       },
 
       card3: {
-        title: "Trazabilidad holográfica en línea roja",
+        title: "Interfaz de verificación",
         text:
-          "Cada vial se vincula a un ID interno de lote, lo que permite un seguimiento preciso de producción, pruebas y liberación.",
+          "El sitio solo puede validar un código cuando se conecta un servicio autorizado.",
 
         bullets: [
-          "Identificador de lote único",
-          "Fases de producción con marcas de tiempo",
-          "Informes de laboratorio archivados por lote",
+          "Entrada de código individual",
+          "Aviso separado para el código de ejemplo",
+          "Sin afirmación de autenticidad sin datos en vivo",
         ],
       },
     },
@@ -713,13 +777,23 @@ const translations = {
     verify: {
   title: "Verificación de autenticidad del producto",
   subtitle: "Ingrese el código de la caja para confirmar originalidad.",
-  placeholder: "Ejemplo: ABC123456",
+  placeholder: "Ejemplo: ABC741852",
   button: "Verificar",
+  checking: "Verificando…",
   hint: "El código está impreso en la caja.",
   resultOkTitle: "Producto original",
   resultBadTitle: "Autenticidad no confirmada",
+  resultSampleTitle: "Código de ejemplo",
+  resultInfoTitle: "Servicio no disponible",
+  resultServerTitle: "Error de verificación",
   ok: "El código es válido. Este es un producto auténtico de Umbrella Pharmaceuticals y no es una falsificación.",
   bad: "Este código no figura en nuestra base de datos. Revise los caracteres e inténtelo de nuevo.",
+  sample: "Este es el código de ejemplo mostrado en el sitio. Introduzca el código individual impreso en su propia caja.",
+  empty: "Introduzca el código individual impreso en su caja.",
+  invalid: "No se reconoce el formato del código. Revise los caracteres e inténtelo de nuevo.",
+  unknown: "El servicio no encontró este código. Revise los caracteres o contacte con el vendedor.",
+  unavailable: "La base de códigos aún no está conectada, por lo que no se puede confirmar la autenticidad en línea.",
+  error: "El servicio de verificación no está disponible temporalmente. No se ha emitido ningún resultado.",
 },
 
 
@@ -727,6 +801,8 @@ const translations = {
     footer: {
       slogan:
         "Compuestos de rendimiento y soluciones de investigación de grado farmacéutico.",
+      pending: "Los datos de contacto se añadirán tras su confirmación.",
+      pendingShort: "pendiente",
 
       contacts: {
         title: "Contactos",
@@ -758,98 +834,105 @@ const translations = {
       titleTail:
         " laboratoire pour une performance et une récupération d’élite",
       text:
-        "R&D pharmaceutique fermée, protocoles de peptides et d’hormones construits selon les standards de qualité Umbrella Labs. Uniquement des composés vérifiés, un contrôle strict des lots et une documentation complète pour chaque flacon.",
+        "Une présentation claire de l’emballage Umbrella Pharmaceuticals, des détails d’identification et de l’interface de vérification du code.",
       ctaPrimary: "Voir les produits",
       ctaSecondary: "Contacts",
       note:
-        "Uniquement pour la recherche. Non destiné à un usage médical. Réservé aux professionnels qualifiés.",
+        "Produits destinés à soutenir la santé et le bien-être. Consultez un professionnel qualifié avant utilisation.",
     },
 
     products: {
       tag: "Produits",
-      title: "Umbrella Pharmaceuticals – Composés de recherche",
+      title: "Umbrella Pharmaceuticals — Détails de l’emballage",
       text:
-        "Umbrella Pharmaceuticals est spécialisée dans les composés de recherche avancés : peptides, hormones et métabolisme.",
+        "Trois vues présentent la face avant, l’emplacement du code et la bande d’ouverture protectrice du concept actuel.",
+
+      meta: { view: "Vue", focus: "Détail" },
 
       sets: {
         set1: {
-          label: "Ligne phare",
-          name: "Umbrella Core Stack",
-          subtitle: "BPC-157 • NAD+ • Fragment HGH",
+          label: "Vue avant",
+          name: "Présentation de la face avant",
+          subtitle: "Marque, étiquette et présentation du flacon",
           description:
-            "Le stack central Umbrella, conçu pour la récupération et la protection structurelle après de fortes charges.",
+            "La vue avant présente l’identité visuelle de la boîte et le flacon dans leurs proportions d’origine.",
+          meta: { status: "RÉFÉRENCE VISUELLE", view: "AVANT", focus: "EMBALLAGE" },
           bullets: [
-            "Production originale Umbrella Pharmaceuticals",
-            "Chaque lot est testé en pureté",
-            "Base solide pour des programmes de récupération à long terme",
+            "Marque Umbrella Pharmaceuticals et graphique ADN",
+            "Étiquette avant et flacon présentés ensemble",
+            "Emplacement du site et du QR code visible",
           ],
         },
 
         set2: {
-          label: "Laboratoire de peptides",
-          name: "Advanced Peptide Series",
-          subtitle: "Formules peptidiques et hormonales premium",
+          label: "Emplacement du code",
+          name: "Position du code d’authenticité",
+          subtitle: "Panneau arrière et zone à gratter",
           description:
-            "Ligne avancée de peptides et d’hormones pour les athlètes et les clients à haute performance.",
+            "La vue arrière indique où se trouve le code individuel de vérification.",
+          meta: { status: "GUIDE DU CODE", view: "ARRIÈRE", focus: "AUTHENTICITÉ" },
           bullets: [
-            "Ingrédients de qualité pharmaceutique",
-            "Résultats stables et prévisibles dans les protocoles",
-            "Conçu pour les professionnels",
+            "La zone à gratter se trouve sur le panneau arrière",
+            "Chaque boîte doit porter son propre code",
+            "Le code se saisit dans la section Vérification",
           ],
         },
 
         set3: {
-          label: "Contrôle métabolique",
-          name: "Weight & Energy Protocols",
-          subtitle: "Sémaglutide • Terzépatide",
+          label: "Détail d’ouverture",
+          name: "Système d’ouverture protecteur",
+          subtitle: "Boîte ouverte et bande de sécurité",
           description:
-            "Solutions métaboliques ciblées pour le contrôle de l’appétit, du poids et de l’énergie durable.",
+            "La vue ouverte met en évidence le couvercle et la bande protectrice visible.",
+          meta: { status: "VUE OUVERTE", view: "OUVERT", focus: "BANDE PROTECTRICE" },
           bullets: [
-            "Composés modernes pour le contrôle du poids",
-            "Soutien énergétique sans stimulants agressifs",
-            "Basé sur de vrais protocoles et une discipline de laboratoire",
+            "Le couvercle supérieur est montré ouvert",
+            "La bande perforée est visible près de la boîte",
+            "Le flacon est présenté avec l’emballage ouvert",
           ],
         },
       },
     },
 
     quality: {
-      kicker: "Qualité & sécurité",
-      title: "Qualité de laboratoire avec contrôle ligne rouge",
+      kicker: "Information & identification",
+      title: "Un système clair d’information produit",
       subtitle:
-        "Chaque flacon est produit dans des conditions de laboratoire strictes, et chaque lot passe des tests avancés avant la libération.",
+        "Cette section explique les éléments visibles de l’emballage et de la vérification. Aucune allégation de production n’est présentée sans justificatif.",
+
+      steps: ["Emballage", "Étiquette", "Code", "Vérifier"],
 
       badge1: {
-        label: "99%+ pureté",
-        sub: "Validé par HPLC",
+        label: "Identification",
+        sub: "Champs produit visibles",
       },
 
       badge2: {
-        label: "QC multi-étapes",
-        sub: "Chaque lot est contrôlé",
+        label: "Trois vues",
+        sub: "Avant, arrière et ouverte",
       },
 
       card1: {
-        title: "Environnement stérile",
+        title: "Présentation de l’emballage",
         text:
-          "Les flacons sont remplis et scellés dans une salle blanche contrôlée avec des procédures aseptiques.",
+          "La vue avant réunit la boîte, la marque et le flacon comme référence visuelle.",
       },
 
       card2: {
-        title: "99%+ pureté",
+        title: "Emplacement du code",
         text:
-          "Chaque lot est analysé par HPLC et MS pour confirmer la pureté maximale et l’identité du peptide.",
+          "Le panneau arrière repère la zone à gratter destinée au code individuel.",
       },
 
       card3: {
-        title: "Traçabilité holographique ligne rouge",
+        title: "Interface de vérification",
         text:
-          "Chaque flacon est lié à un ID de lot interne, permettant une traçabilité précise de la production aux tests et à la libération.",
+          "Le site ne peut valider un code qu’après connexion à un service autorisé.",
 
         bullets: [
-          "Identifiant de lot unique",
-          "Étapes de production horodatées",
-          "Rapports de laboratoire archivés par lot",
+          "Saisie du code individuel",
+          "Avertissement distinct pour le code d’exemple",
+          "Aucune confirmation sans source de données active",
         ],
       },
     },
@@ -894,13 +977,23 @@ const translations = {
     verify: {
   title: "Vérification d’authenticité",
   subtitle: "Entrez le code de la boîte pour confirmer l’originalité.",
-  placeholder: "Exemple : ABC123456",
+  placeholder: "Exemple : ABC741852",
   button: "Vérifier",
+  checking: "Vérification…",
   hint: "Le code est imprimé sur la boîte.",
   resultOkTitle: "Produit original",
   resultBadTitle: "Authenticité non confirmée",
+  resultSampleTitle: "Code d’exemple",
+  resultInfoTitle: "Service indisponible",
+  resultServerTitle: "Erreur de vérification",
   ok: "Le code est valide. Il s’agit d’un produit Umbrella Pharmaceuticals authentique et non d’une contrefaçon.",
   bad: "Ce code est introuvable dans notre base. Vérifiez les caractères et réessayez.",
+  sample: "Il s’agit du code d’exemple affiché sur le site. Saisissez le code individuel imprimé sur votre propre boîte.",
+  empty: "Saisissez le code individuel imprimé sur votre boîte.",
+  invalid: "Le format du code n’est pas reconnu. Vérifiez les caractères et réessayez.",
+  unknown: "Le service n’a pas trouvé ce code. Vérifiez les caractères ou contactez le vendeur.",
+  unavailable: "La base de codes active n’est pas encore connectée ; l’authenticité ne peut pas être confirmée en ligne.",
+  error: "Le service est temporairement indisponible. Aucun résultat d’authenticité n’a été émis.",
 },
 
 
@@ -908,6 +1001,8 @@ const translations = {
     footer: {
       slogan:
         "Composés de performance et solutions de recherche de qualité pharmaceutique.",
+      pending: "Les coordonnées seront ajoutées après confirmation.",
+      pendingShort: "en attente",
 
       contacts: {
         title: "Contacts",
@@ -938,98 +1033,105 @@ const translations = {
       titleTail:
         " laboratorio per performance e recupero d’élite",
       text:
-        "Ricerca e sviluppo farmaceutico chiuso, protocolli di peptidi e ormoni sviluppati secondo gli standard di qualità Umbrella Labs. Solo composti verificati, rigido controllo dei lotti e documentazione completa per ogni flaconcino.",
+        "Una presentazione chiara della confezione Umbrella Pharmaceuticals, dei dettagli identificativi e dell’interfaccia di verifica del codice.",
       ctaPrimary: "Vedi i prodotti",
       ctaSecondary: "Contatti",
       note:
-        "Solo per uso di ricerca. Non destinato a uso come farmaco. Disponibile esclusivamente a professionisti qualificati.",
+        "Prodotti per sostenere la salute e il benessere. Consultare un professionista qualificato prima dell'uso.",
     },
 
     products: {
       tag: "Prodotti",
-      title: "Umbrella Pharmaceuticals – Composti per la ricerca",
+      title: "Umbrella Pharmaceuticals — Dettagli della confezione",
       text:
-        "Umbrella Pharmaceuticals è specializzata in composti avanzati per la ricerca: peptidi, ormoni e modulazione metabolica.",
+        "Tre viste mostrano il fronte, la posizione del codice e la striscia protettiva del concept attuale.",
+
+      meta: { view: "Vista", focus: "Dettaglio" },
 
       sets: {
         set1: {
-          label: "Linea di punta",
-          name: "Umbrella Core Stack",
-          subtitle: "BPC-157 • NAD+ • Frammento HGH",
+          label: "Vista frontale",
+          name: "Panoramica frontale della confezione",
+          subtitle: "Marchio, etichetta e presentazione del flacone",
           description:
-            "Lo stack centrale Umbrella, progettato per il recupero e la protezione strutturale dopo carichi elevati.",
+            "La vista frontale presenta l’identità visiva della scatola e il flacone nelle proporzioni originali.",
+          meta: { status: "RIFERIMENTO VISIVO", view: "FRONTE", focus: "CONFEZIONE" },
           bullets: [
-            "Produzione originale Umbrella Pharmaceuticals",
-            "Ogni lotto testato per purezza e qualità",
-            "Base solida per protocolli di recupero a lungo termine",
+            "Marchio Umbrella Pharmaceuticals e grafica DNA",
+            "Etichetta frontale e flacone mostrati insieme",
+            "Posizione del sito e del codice QR visibile",
           ],
         },
 
         set2: {
-          label: "Laboratorio peptidico",
-          name: "Advanced Peptide Series",
-          subtitle: "Formulazioni peptidiche e ormonali premium",
+          label: "Posizione del codice",
+          name: "Posizionamento del codice di autenticità",
+          subtitle: "Pannello posteriore e campo da grattare",
           description:
-            "Linea avanzata di peptidi e ormoni per atleti e clienti ad alte prestazioni.",
+            "La vista posteriore mostra dove si trova il codice individuale di verifica.",
+          meta: { status: "GUIDA AL CODICE", view: "RETRO", focus: "AUTENTICITÀ" },
           bullets: [
-            "Ingredienti in grado farmaceutico",
-            "Risultati stabili e prevedibili nei protocolli",
-            "Sviluppato per professionisti",
+            "Il campo da grattare è sul pannello posteriore",
+            "Ogni scatola deve avere il proprio codice",
+            "Il codice va inserito nella sezione Verifica",
           ],
         },
 
         set3: {
-          label: "Controllo metabolico",
-          name: "Weight & Energy Protocols",
-          subtitle: "Semaglutide • Terzepatide",
+          label: "Dettaglio di apertura",
+          name: "Sistema protettivo di apertura",
+          subtitle: "Scatola aperta e striscia di sicurezza",
           description:
-            "Soluzioni mirate per il controllo dell’appetito, del peso corporeo e dell’energia sostenuta.",
+            "La vista aperta evidenzia il coperchio e la striscia protettiva visibile.",
+          meta: { status: "VISTA APERTA", view: "APERTA", focus: "STRISCIA PROTETTIVA" },
           bullets: [
-            "Composti moderni per il controllo del peso",
-            "Supporto energetico senza stimolanti aggressivi",
-            "Basato su protocolli reali e disciplina di laboratorio",
+            "Il coperchio superiore è mostrato aperto",
+            "La striscia perforata è visibile accanto alla scatola",
+            "Il flacone è presentato con la confezione aperta",
           ],
         },
       },
     },
 
     quality: {
-      kicker: "Qualità e sicurezza",
-      title: "Qualità di laboratorio con controllo \"linea rossa\"",
+      kicker: "Informazione e identificazione",
+      title: "Un sistema chiaro di informazioni sul prodotto",
       subtitle:
-        "Ogni flaconcino viene prodotto in condizioni di laboratorio rigorose e ogni lotto passa test avanzati prima del rilascio.",
+        "Questa sezione spiega gli elementi visibili della confezione e della verifica. Non presenta affermazioni produttive senza documenti di supporto.",
+
+      steps: ["Confezione", "Etichetta", "Codice", "Verifica"],
 
       badge1: {
-        label: "99%+ purezza",
-        sub: "Verificata HPLC",
+        label: "Identificazione",
+        sub: "Campi prodotto visibili",
       },
 
       badge2: {
-        label: "QC multistadio",
-        sub: "Ogni lotto controllato",
+        label: "Tre viste",
+        sub: "Fronte, retro e aperta",
       },
 
       card1: {
-        title: "Ambiente sterile",
+        title: "Presentazione della confezione",
         text:
-          "I flaconcini vengono riempiti e sigillati in una clean-room controllata con procedure asettiche.",
+          "La vista frontale mostra scatola, marchio e flacone come riferimento visivo unico.",
       },
 
       card2: {
-        title: "99%+ purezza",
+        title: "Posizione del codice",
         text:
-          "Ogni lotto è analizzato tramite HPLC e MS per confermare purezza massima e identità del peptide.",
+          "Il pannello posteriore evidenzia l’area da grattare destinata al codice individuale.",
       },
 
       card3: {
-        title: "Tracciabilità olografica linea rossa",
+        title: "Interfaccia di verifica",
         text:
-          "Ogni flaconcino è collegato a un ID interno di lotto, permettendo una tracciabilità precisa tra produzione, test e rilascio.",
+          "Il sito può convalidare un codice solo dopo il collegamento a un servizio autorizzato.",
 
         bullets: [
-          "Identificatore di lotto univoco",
-          "Fasi di produzione con timestamp",
-          "Report di laboratorio archiviati per lotto",
+          "Inserimento del codice individuale",
+          "Avviso distinto per il codice di esempio",
+          "Nessuna conferma senza una fonte dati attiva",
         ],
       },
     },
@@ -1078,13 +1180,23 @@ const translations = {
      verify: {
   title: "Verifica autenticità prodotto",
   subtitle: "Inserisci il codice dalla scatola per confermare l’originalità.",
-  placeholder: "Esempio: ABC123456",
+  placeholder: "Esempio: ABC741852",
   button: "Verifica",
+  checking: "Verifica…",
   hint: "Il codice è stampato sulla confezione.",
   resultOkTitle: "Prodotto originale",
   resultBadTitle: "Autenticità non confermata",
+  resultSampleTitle: "Codice di esempio",
+  resultInfoTitle: "Servizio non disponibile",
+  resultServerTitle: "Errore di verifica",
   ok: "Il codice è valido. Questo è un prodotto Umbrella Pharmaceuticals autentico e non contraffatto.",
   bad: "Questo codice non è presente nel nostro database. Controlla i caratteri e riprova.",
+  sample: "Questo è il codice di esempio mostrato sul sito. Inserisci il codice individuale stampato sulla tua confezione.",
+  empty: "Inserisci il codice individuale stampato sulla confezione.",
+  invalid: "Il formato del codice non è riconosciuto. Controlla i caratteri e riprova.",
+  unknown: "Il servizio non ha trovato questo codice. Controlla i caratteri o contatta il venditore.",
+  unavailable: "Il database dei codici non è ancora collegato, quindi l’autenticità non può essere confermata online.",
+  error: "Il servizio è temporaneamente non disponibile. Non è stato emesso alcun risultato di autenticità.",
 },
 
 
@@ -1092,6 +1204,8 @@ const translations = {
     footer: {
       slogan:
         "Composti per la performance e soluzioni di ricerca in grado farmaceutico.",
+      pending: "I contatti saranno aggiunti dopo la conferma.",
+      pendingShort: "in attesa",
 
       contacts: {
         title: "Contatti",

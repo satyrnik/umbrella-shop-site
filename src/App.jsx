@@ -101,7 +101,9 @@ function AppInner() {
 
     const headerEl = document.getElementById("site-header");
 
-    const handleScroll = () => {
+    let scrollFrame = 0;
+
+    const updateScrollState = () => {
       if (headerEl) {
         if (window.scrollY > 10) {
           headerEl.classList.add("header-scrolled");
@@ -110,33 +112,37 @@ function AppInner() {
         }
       }
 
-      const headerOffset = headerEl ? headerEl.offsetHeight + 12 : 0;
-
-      let currentId = null;
-      let bestDelta = Infinity;
+      const headerOffset = headerEl ? headerEl.offsetHeight : 0;
+      const activationLine = headerOffset + Math.min(window.innerHeight * 0.28, 220);
+      let currentId = sections[0]?.id ?? null;
 
       sections.forEach((sec) => {
         const rect = sec.getBoundingClientRect();
-
-        if (rect.bottom <= headerOffset || rect.top >= window.innerHeight) {
-          return;
-        }
-
-        const delta = Math.abs(rect.top - headerOffset);
-
-        if (delta < bestDelta) {
-          bestDelta = delta;
+        if (rect.top <= activationLine && rect.bottom > activationLine) {
           currentId = sec.id;
         }
       });
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        currentId = sections.at(-1)?.id ?? currentId;
+      }
 
       if (currentId) {
         setActive(currentId);
       }
     };
 
+    const handleScroll = () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        updateScrollState();
+      });
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    window.addEventListener("resize", handleScroll);
+    updateScrollState();
 
     let hashScrollFrame;
     const initialHash = window.location.hash.replace("#", "");
@@ -154,6 +160,10 @@ function AppInner() {
     return () => {
       io.disconnect();
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (scrollFrame) {
+        window.cancelAnimationFrame(scrollFrame);
+      }
       if (hashScrollFrame) {
         window.cancelAnimationFrame(hashScrollFrame);
       }

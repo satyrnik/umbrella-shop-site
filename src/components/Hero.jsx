@@ -43,25 +43,26 @@ export default function Hero() {
           </div>
 
           <p className="hero-note">
-            <span className="hero-note-code">RUO</span>
+            <span className="hero-note-code">CARE</span>
             {t("hero.note")}
           </p>
         </div>
 
         <aside className="hero-specimen" aria-label="Umbrella product specimen">
           <div className="hero-specimen-head">
-            <span>DNA SERIES / U-01</span>
-            <span className="hero-specimen-status">CONTROLLED</span>
+            <span>PACKAGING VIEW / U-01</span>
+            <span className="hero-specimen-status">FRONT</span>
           </div>
 
           <div className="hero-specimen-visual">
             <div className="hero-specimen-aura" aria-hidden="true" />
             <img
-              src="/img/products/umbrella-set-1.jpg"
-              alt="Umbrella Core Stack"
-              width="1228"
-              height="1280"
+              src="/img/products/preview-product-1.webp"
+              alt="Umbrella Pharmaceuticals packaging with three vials"
+              width="1254"
+              height="1254"
               decoding="async"
+              fetchPriority="high"
             />
             <span className="frame-corner frame-corner--tl" aria-hidden="true" />
             <span className="frame-corner frame-corner--tr" aria-hidden="true" />
@@ -70,16 +71,16 @@ export default function Hero() {
           </div>
 
           <div className="hero-specimen-data">
-            <span><b>01</b> CORE STACK</span>
-            <span><b>99%+</b> QC TARGET</span>
-            <span><b>LIVE</b> BATCH SYSTEM</span>
+            <span><b>01</b> FRONT VIEW</span>
+            <span><b>03</b> VIALS SHOWN</span>
+            <span><b>VISUAL</b> PACKAGE</span>
           </div>
         </aside>
       </div>
 
       <div className="hero-sector" aria-hidden="true">
-        <span>UMBRELLA RESEARCH FACILITY</span>
-        <span>SECTOR 01 / ACCESS GRANTED</span>
+        <span>CONCEPT VISUAL / PRODUCT PRESENTATION</span>
+        <span>SECTION 01 / BRAND INTERFACE</span>
       </div>
     </section>
   );
