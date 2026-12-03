@@ -152,7 +152,8 @@ function AppInner() {
         target.classList.add("section-visible");
         setActive(initialHash);
         hashScrollFrame = window.requestAnimationFrame(() => {
-          target.scrollIntoView({ block: "start" });
+          const headerHeight = headerEl?.offsetHeight ?? 0;
+          window.scrollTo({ top: Math.max(0, target.offsetTop - headerHeight) });
         });
       }
     }
@@ -200,7 +201,7 @@ function AppInner() {
         if (!target) return;
 
         const headerHeight = document.getElementById("site-header")?.offsetHeight ?? 0;
-        const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+        const targetTop = target.offsetTop - headerHeight;
         window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
       });
     });
