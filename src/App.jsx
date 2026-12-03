@@ -182,9 +182,28 @@ function AppInner() {
     return () => document.removeEventListener("keydown", handleEscape);
   }, []);
 
-  const handleNavClick = () => {
+  const handleNavClick = (event) => {
+    const href = event.currentTarget.getAttribute("href");
+    if (!href?.startsWith("#")) return;
+
+    event.preventDefault();
+
+    const target = document.getElementById(href.slice(1));
+    target?.classList.add("section-visible");
+
     setMenuOpen(false);
     setLangOpen(false);
+
+    window.history.pushState(null, "", href);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        if (!target) return;
+
+        const headerHeight = document.getElementById("site-header")?.offsetHeight ?? 0;
+        const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+      });
+    });
   };
 
   const handleLangSelect = (code) => {

@@ -1,13 +1,6 @@
 /* Final mobile readability pass. The mono labels keep their technical character,
    but no meaningful text should rely on desktop-sized micro typography. */
 @media (max-width: 700px) {
-  .products,
-  .quality,
-  .certificates,
-  .verify {
-    padding-top: 40px;
-  }
-
   .logo-meta {
     font-size: 9px;
   }
@@ -61,5 +54,20 @@
 
   .cert-seal {
     font-size: 9px;
+  }
+}
+
+@media (max-width: 600px) {
+  .products {
+    padding: 40px 15px 116px;
+  }
+
+  .quality,
+  .certificates {
+    padding: 40px 15px 132px;
+  }
+
+  .verify {
+    padding: 40px 15px 116px;
   }
 }
