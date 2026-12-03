@@ -71,3 +71,15 @@
     padding: 40px 15px 116px;
   }
 }
+
+/* Keep section content close to the fixed header on desktop. The section
+   itself still fills the viewport through the shared min-height rule. */
+@media (min-width: 761px) {
+  .products,
+  .quality,
+  .certificates,
+  .verify {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
